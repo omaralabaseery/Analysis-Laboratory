@@ -1,0 +1,21 @@
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.cache/
+
+# backend placeholder (future)
+backend/.venv/
+backend/__pycache__/
+backend/.pytest_cache/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
