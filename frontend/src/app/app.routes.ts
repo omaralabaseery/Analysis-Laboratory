@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/signup/signup.component').then(m => m.SignupComponent)
   },
   {
+    path: 'clinic-management',
+    loadComponent: () => import('./features/clinic-management/clinic-management.component').then(m => m.ClinicManagementComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'dashboard',
     loadComponent: () => import('./core/layout/dashboard-shell/dashboard-shell.component').then(m => m.DashboardShellComponent),
     canActivate: [authGuard],
@@ -30,10 +35,6 @@ export const routes: Routes = [
       {
         path: 'inventory',
         loadComponent: () => import('./features/inventory/inventory.component').then(m => m.InventoryComponent)
-      },
-      {
-        path: 'clinic-management',
-        loadComponent: () => import('./features/clinic-management/clinic-management.component').then(m => m.ClinicManagementComponent)
       },
       {
         path: 'lab-management',
