@@ -1,34 +1,75 @@
-<div class="login-container">
-  <div class="login-card">
-    <h1>Login</h1>
-    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          [(ngModel)]="email"
-          required
-          placeholder="Enter your email"
-        />
+<div class="login-page">
+  <app-header></app-header>
+  
+  <div class="login-content">
+    <div class="login-left">
+      <div class="logo-card">
+        <app-logo size="large"></app-logo>
       </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          [(ngModel)]="password"
-          required
-          placeholder="Enter your password"
-        />
+    </div>
+    
+    <div class="login-right">
+      <div class="login-card">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Welcome Back</h1>
+        </div>
+        
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
+          <div class="form-group">
+            <div class="input-wrapper">
+              <label for="email" class="input-label">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                [(ngModel)]="email"
+                required
+                class="form-input"
+              />
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="input-wrapper">
+              <label for="password" class="input-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                [(ngModel)]="password"
+                required
+                class="form-input"
+              />
+            </div>
+          </div>
+          
+          <div class="button-wrapper">
+            <button type="submit" [disabled]="!loginForm.valid" class="sign-in-button">
+              Sign in
+            </button>
+          </div>
+        </form>
+        
+        <p class="register-link">
+          Don't have an account? <a routerLink="/signup" class="register-link-text">Register</a>
+        </p>
       </div>
-      <button type="submit" [disabled]="!loginForm.valid">Login</button>
-    </form>
-    <p class="signup-link">
-      Don't have an account? <a routerLink="/signup">Sign up</a>
-    </p>
+    </div>
+  </div>
+  
+  <!-- Decorative lab icons -->
+  <div class="lab-icons">
+    <img src="assets/images/lab-tube.png" alt="" class="lab-icon lab-icon-1" />
+    <img src="assets/images/lab-icons-group.png" alt="" class="lab-icon lab-icon-2" />
+    <img src="assets/images/laboratory-icon.png" alt="" class="lab-icon lab-icon-3" />
+    <img src="assets/images/medical-lab-icon.png" alt="" class="lab-icon lab-icon-4" />
+    <img src="assets/images/labs-outline-icon.png" alt="" class="lab-icon lab-icon-5" />
+    <img src="assets/images/lab-panel-icon.png" alt="" class="lab-icon lab-icon-6" />
+    <img src="assets/images/raphael-lab-icon.png" alt="" class="lab-icon lab-icon-7" />
+  </div>
+  
+  <div class="copyright-text">
+    <p>© 2025 Dr Karim El Swedy All Copyrights Reserved.</p>
+    <p class="powered-by">Powered by Digital Solution.</p>
   </div>
 </div>
-

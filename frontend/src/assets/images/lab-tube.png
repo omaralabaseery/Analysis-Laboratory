@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 206 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="streamline-ultimate:lab-tube" opacity="0.5">
+<path id="Vector" d="M67.8427 122.81L37.0199 38.11M158.56 14.4372C164.963 12.1641 172.004 12.5135 178.15 15.4091C184.296 18.3048 189.049 23.5121 191.372 29.8964C193.696 36.2808 193.402 43.3247 190.555 49.4935C187.708 55.6622 182.539 60.4559 176.173 62.8299L61.2421 104.665L43.6205 56.2723L158.56 14.4372ZM51.5 173.812C51.5 178.934 49.4653 183.847 45.8435 187.468C42.2217 191.09 37.3095 193.125 32.1875 193.125C27.0655 193.125 22.1533 191.09 18.5315 187.468C14.9097 183.847 12.875 178.934 12.875 173.812C12.875 163.143 32.1875 141.625 32.1875 141.625C32.1875 141.625 51.5 163.143 51.5 173.812Z" stroke="url(#paint0_linear_0_13)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_13" x1="12.875" y1="12.9532" x2="230.181" y2="107.458" gradientUnits="userSpaceOnUse">
+<stop offset="0.234375" stop-color="#84B7EA"/>
+<stop offset="1" stop-color="#5D87FF"/>
+</linearGradient>
+</defs>
+</svg>

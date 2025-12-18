@@ -1,88 +1,281 @@
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+@import '../../../shared/styles/_design-tokens';
+
+.login-page {
+  position: relative;
+  width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 1rem;
+  background: $gradient-background;
+  overflow: hidden;
+}
+
+.login-content {
+  display: flex;
+  gap: $spacing-176;
+  align-items: center;
+  justify-content: flex-start;
+  padding: $spacing-254 0 0 $spacing-188;
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.login-left {
+  flex-shrink: 0;
+}
+
+.logo-card {
+  display: inline-grid;
+  grid-template-columns: max-content;
+  grid-template-rows: max-content;
+  justify-items: start;
+}
+
+.login-right {
+  flex-shrink: 0;
 }
 
 .login-card {
-  background: white;
-  border-radius: 12px;
-  padding: 2rem;
+  background: $color-white;
+  width: $login-card-width;
+  height: $login-card-height;
+  border-radius: $border-radius-24;
+  box-shadow: $shadow-card;
+  padding: 0;
+  position: relative;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: $spacing-44;
+  margin-bottom: 0;
+}
+
+.welcome-title {
+  font-family: $font-montserrat;
+  font-weight: $font-weight-regular;
+  font-size: $font-size-24;
+  text-align: center;
+  background: $gradient-welcome-text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: normal;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  align-items: center;
+  padding: 0 $spacing-32;
   width: 100%;
-  max-width: 400px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  margin-top: $spacing-133;
+}
 
-  h1 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #333;
-    font-size: 2rem;
+.form-group {
+  position: relative;
+  width: 100%;
+  max-width: $input-width;
+  margin-top: 14.5px;
+  
+  &:first-child {
+    margin-top: 0;
   }
-
-  .form-group {
-    margin-bottom: 1.5rem;
-
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      color: #555;
-      font-weight: 500;
-    }
-
-    input {
-      width: 100%;
-      padding: 0.75rem;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 1rem;
-      transition: border-color 0.3s;
-
-      &:focus {
-        outline: none;
-        border-color: #667eea;
-      }
-    }
+  
+  &:nth-child(2) {
+    margin-top: 13.5px;
   }
+}
 
-  button {
-    width: 100%;
-    padding: 0.75rem;
-    background: #667eea;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-weight: 600;
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-label {
+  position: absolute;
+  left: $spacing-51;
+  top: 0;
+  background: $color-white-bg;
+  padding: 5px;
+  font-family: $font-montserrat;
+  font-weight: $font-weight-light;
+  font-size: $font-size-18;
+  color: $color-text;
+  z-index: 1;
+  line-height: normal;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  height: $input-height;
+  border: 0.5px solid $color-text;
+  border-radius: $border-radius-24;
+  padding: 0 $spacing-51;
+  padding-top: 34.5px;
+  font-family: $font-montserrat;
+  font-size: $font-size-18;
+  color: $color-text;
+  background: transparent;
+  box-sizing: border-box;
+  
+  &:focus {
+    outline: none;
+    border-color: darken($color-text, 10%);
+  }
+}
+
+.button-wrapper {
+  margin-top: 149px;
+  width: 100%;
+  max-width: $button-width;
+  display: flex;
+  justify-content: center;
+  padding-left: $spacing-72;
+}
+
+.sign-in-button {
+  width: 100%;
+  height: $button-height;
+  background: $gradient-primary;
+  border: none;
+  border-radius: $border-radius-24;
+  font-family: $font-montserrat;
+  font-weight: $font-weight-light;
+  font-size: $font-size-20;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.register-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 17px;
+  font-family: $font-inria-serif;
+  font-weight: $font-weight-light;
+  font-size: $font-size-20;
+  color: $color-text;
+  text-align: center;
+  margin: 0;
+  width: 291px;
+  
+  .register-link-text {
+    background: $gradient-register-link;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
     cursor: pointer;
-    transition: background 0.3s;
-
-    &:hover:not(:disabled) {
-      background: #5568d3;
-    }
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
-
-  .signup-link {
-    text-align: center;
-    margin-top: 1.5rem;
-    color: #666;
-
-    a {
-      color: #667eea;
-      text-decoration: none;
-      font-weight: 500;
-
-      &:hover {
-        text-decoration: underline;
-      }
+    
+    &:hover {
+      opacity: 0.8;
     }
   }
 }
 
+.lab-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lab-icon {
+  position: absolute;
+  opacity: 0.5;
+  
+  &.lab-icon-1 {
+    left: 33px;
+    top: $spacing-254;
+    width: 206px;
+    height: 206px;
+  }
+  
+  &.lab-icon-2 {
+    left: 442px;
+    top: 750px;
+    width: 222px;
+    height: 222px;
+  }
+  
+  &.lab-icon-3 {
+    left: 1233px;
+    top: 188px;
+    width: 193px;
+    height: 202px;
+  }
+  
+  &.lab-icon-4 {
+    left: 28px;
+    top: 829px;
+    width: 237px;
+    height: 237px;
+  }
+  
+  &.lab-icon-5 {
+    left: 365px;
+    top: 387px;
+    width: 188px;
+    height: 188px;
+  }
+  
+  &.lab-icon-6 {
+    left: 265px;
+    top: 115px;
+    width: 202px;
+    height: 202px;
+  }
+  
+  &.lab-icon-7 {
+    left: 1152px;
+    top: 759px;
+    width: 302px;
+    height: 302px;
+  }
+}
+
+.copyright-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 62px;
+  text-align: center;
+  font-family: $font-montserrat, $font-playfair;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-16;
+  color: $color-text;
+  line-height: $spacing-20;
+  
+  p {
+    margin: 0;
+    font-size: $font-size-16;
+    
+    &.powered-by {
+      color: $color-text-light;
+      margin-top: 0;
+    }
+  }
+}
