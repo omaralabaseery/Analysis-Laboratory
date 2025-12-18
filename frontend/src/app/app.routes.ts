@@ -1,3 +1,69 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () => import('./features/auth/login/login.component').then(m => m.LoginComponent)
+  },
+  {
+    path: 'signup',
+    loadComponent: () => import('./features/auth/signup/signup.component').then(m => m.SignupComponent)
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./core/layout/dashboard-shell/dashboard-shell.component').then(m => m.DashboardShellComponent),
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
+      {
+        path: 'account-management',
+        loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent)
+      },
+      {
+        path: 'reports',
+        loadComponent: () => import('./features/reports/reports.component').then(m => m.ReportsComponent)
+      },
+      {
+        path: 'inventory',
+        loadComponent: () => import('./features/inventory/inventory.component').then(m => m.InventoryComponent)
+      },
+      {
+        path: 'clinic-management',
+        loadComponent: () => import('./features/clinic-management/clinic-management.component').then(m => m.ClinicManagementComponent)
+      },
+      {
+        path: 'lab-management',
+        loadComponent: () => import('./features/lab-management/lab-management.component').then(m => m.LabManagementComponent)
+      },
+      {
+        path: 'tracing',
+        loadComponent: () => import('./features/tracing/tracing.component').then(m => m.TracingComponent)
+      },
+      {
+        path: 'settings',
+        loadComponent: () => import('./features/settings/settings.component').then(m => m.SettingsComponent)
+      },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./features/notifications/notifications.component').then(m => m.NotificationsComponent)
+      },
+      {
+        path: 'dr-review',
+        loadComponent: () => import('./features/dr-review/dr-review.component').then(m => m.DrReviewComponent)
+      }
+    ]
+  },
+  {
+    path: '',
+    redirectTo: '/login',
+    pathMatch: 'full'
+  },
+  {
+    path: '**',
+    redirectTo: '/login'
+  }
+];

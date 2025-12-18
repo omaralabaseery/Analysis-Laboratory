@@ -1,0 +1,16 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+  <div class="stats-grid">
+    <div *ngFor="let stat of stats" class="stat-card" [style.border-left-color]="stat.color">
+      <div class="stat-icon">{{ stat.icon }}</div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-content">
+    <p>Welcome to the Poultry Labs Dashboard. Select a menu item to get started.</p>
+  </div>
+</div>
+
