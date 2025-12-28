@@ -1,5 +1,157 @@
 <div class="tracing">
-  <h1>{{ title }}</h1>
-  <p>Track and trace items here.</p>
-</div>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>Tracing</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.png" alt="User" />
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Main Content Card -->
+  <div class="main-content-card">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+      <div *ngFor="let card of summaryCards" class="summary-card">
+        <div class="card-icon" [style.background-color]="card.iconBg">
+          <img *ngIf="card.icon === 'clock'" src="assets/images/totalsimple.svg" alt="In Processing" />
+          <img *ngIf="card.icon === 'calendar'" src="assets/images/pandingsimple.svg" alt="Today" />
+          <img *ngIf="card.icon === 'check'" src="assets/images/inprogress.svg" alt="Completed Today" />
+          <img *ngIf="card.icon === 'alert'" src="assets/images/cancelled.svg" alt="Delayed" />
+        </div>
+        <div class="card-content">
+          <p class="card-label">{{ card.label }}</p>
+          <p class="card-value">{{ card.value }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Bar -->
+    <div class="search-filter-bar">
+      <div class="search-container">
+        <svg class="search-icon" width="45" height="45" viewBox="0 0 45 45" fill="none">
+          <circle cx="20" cy="20" r="15" stroke="#4d4d4d" stroke-width="2"/>
+          <path d="M30 30L38 38" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search item ...." 
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+        />
+      </div>
+      <button class="filter-button" (click)="onFilterChange()">
+        <svg class="filter-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M4 8H28M8 16H24M12 24H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>{{ filterValue }}</span>
+        <svg class="chevron-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 12L16 20L24 12" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tracing Items Cards -->
+    <div class="tracing-items-container">
+      <div *ngFor="let item of paginatedItems" class="tracing-item-card">
+        <div class="card-header">
+          <div class="left-section">
+            <div class="item-id-section">
+              <span class="item-id">{{ item.id }}</span>
+              <span class="priority-badge" [ngClass]="getPriorityBadgeClass(item.priority)">{{ item.priority }}</span>
+            </div>
+            <div class="item-details">
+              <p class="farm-name">{{ item.farmName }}</p>
+              <p class="test-type">{{ item.testType }}</p>
+            </div>
+          </div>
+          <div class="right-section">
+            <div class="estimated-completion">
+              <span class="est-label">Est. Completion</span>
+              <span class="est-time">{{ item.estimatedCompletion }}</span>
+            </div>
+            <div class="action-buttons">
+              <button class="action-btn" (click)="onDetails(item)">Details</button>
+              <button class="action-btn" (click)="onUpdate(item)">Update</button>
+              <button class="action-btn" (click)="onSendToDr(item)">Send To Dr</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-label">{{ item.progressLabel }}</span>
+            <span class="progress-percentage">{{ item.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="item.progress"></div>
+          </div>
+        </div>
+
+        <div class="workflow-timeline">
+          <div *ngFor="let step of item.workflowSteps; let i = index" class="workflow-step">
+            <div class="step-icon" [class.completed]="step.completed" [class.pending]="!step.completed">
+              <img *ngIf="step.icon === 'beaker'" src="assets/images/entypo_lab-flask.svg" alt="Lab Flask" />
+              <img *ngIf="step.icon === 'clock'" src="assets/images/mdi_clock-time-eight-outline.svg" alt="Clock" />
+              <img *ngIf="step.icon === 'graph'" src="assets/images/meteor-icons_arrow-trend-up.svg" alt="Trend Up" />
+              <img *ngIf="step.icon === 'shield'" src="assets/images/shield-cross.svg" alt="Shield" />
+            </div>
+            <div *ngIf="i < item.workflowSteps.length - 1" class="step-connector" [class.completed]="step.completed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container" *ngIf="totalPages > 1">
+      <button class="pagination-btn" [disabled]="!hasPreviousPage" (click)="previousPage()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Previous
+      </button>
+      <div class="pagination-pages">
+        <button 
+          *ngFor="let page of pageNumbers" 
+          class="page-number" 
+          [class.active]="currentPage === page"
+          (click)="goToPage(page)">
+          {{ page }}
+        </button>
+      </div>
+      <button class="pagination-btn" [disabled]="!hasNextPage" (click)="nextPage()">
+        Next
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Add Button -->
+    <div class="add-button-container">
+      <button class="add-button">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M16 8V24M8 16H24" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

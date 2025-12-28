@@ -16,6 +16,16 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'lab-management',
+    loadComponent: () => import('./features/lab-management/lab-management.component').then(m => m.LabManagementComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'tracing',
+    loadComponent: () => import('./features/tracing/tracing.component').then(m => m.TracingComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'dashboard',
     loadComponent: () => import('./core/layout/dashboard-shell/dashboard-shell.component').then(m => m.DashboardShellComponent),
     canActivate: [authGuard],
@@ -35,14 +45,6 @@ export const routes: Routes = [
       {
         path: 'inventory',
         loadComponent: () => import('./features/inventory/inventory.component').then(m => m.InventoryComponent)
-      },
-      {
-        path: 'lab-management',
-        loadComponent: () => import('./features/lab-management/lab-management.component').then(m => m.LabManagementComponent)
-      },
-      {
-        path: 'tracing',
-        loadComponent: () => import('./features/tracing/tracing.component').then(m => m.TracingComponent)
       },
       {
         path: 'settings',
