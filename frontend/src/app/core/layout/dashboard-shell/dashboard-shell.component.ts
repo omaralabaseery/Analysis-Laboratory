@@ -17,8 +17,8 @@ export class DashboardShellComponent {
     { path: '/clinic-management', label: 'Clinic Management', icon: '🏥' },
     { path: '/lab-management', label: 'Lab Management', icon: '🔬' },
     { path: '/tracing', label: 'Tracing', icon: '🔍' },
-    { path: '/dashboard/settings', label: 'Settings', icon: '⚙️' },
-    { path: '/dashboard/notifications', label: 'Notifications', icon: '🔔' },
+    { path: '/settings', label: 'Settings', icon: '⚙️' },
+    { path: '/notifications', label: 'Notifications', icon: '🔔' },
     { path: '/dr-review', label: 'Dr Review', icon: '👨‍⚕️' }
   ];
 

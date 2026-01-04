@@ -1,5 +1,95 @@
 <div class="notifications">
-  <h1>{{ title }}</h1>
-  <p>View and manage notifications here.</p>
-</div>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>Notification</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.png" alt="User" />
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Main Content Card -->
+  <div class="main-content-card">
+    <!-- Search and Filter Section -->
+    <div class="search-filter-section">
+      <div class="search-row">
+        <div class="search-container">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m19 19-4.35-4.35" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input 
+            type="text" 
+            class="search-input" 
+            placeholder="Search item..." 
+            [(ngModel)]="searchQuery"
+            (input)="onSearch()" />
+        </div>
+
+        <div class="action-buttons-group">
+          <button class="btn-unread-count">
+            {{ unreadCount }} Unread
+          </button>
+          <button class="btn-mark-all-read" (click)="markAllAsRead()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Mark all as read</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-buttons">
+        <button 
+          class="filter-btn" 
+          [class.active]="activeFilter === 'all'"
+          (click)="setFilter('all')">
+          All ({{ allCount }})
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="activeFilter === 'unread'"
+          (click)="setFilter('unread')">
+          Unread ({{ unreadCountFilter }})
+        </button>
+        <button 
+          class="filter-btn" 
+          [class.active]="activeFilter === 'read'"
+          (click)="setFilter('read')">
+          Read ({{ readCount }})
+        </button>
+      </div>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="notifications-list">
+      <div *ngFor="let notification of filteredNotifications" class="notification-card" [class.read]="notification.read">
+        <div class="notification-content">
+          <h3 class="notification-title">{{ notification.title }}</h3>
+          <p class="notification-body">{{ notification.body }}</p>
+          <div class="notification-footer">
+            <span class="notification-time">{{ notification.time }}</span>
+            <span class="notification-date">{{ notification.date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
