@@ -26,6 +26,16 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'account-management',
+    loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'dr-review',
+    loadComponent: () => import('./features/dr-review/dr-review.component').then(m => m.DrReviewComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'dashboard',
     loadComponent: () => import('./core/layout/dashboard-shell/dashboard-shell.component').then(m => m.DashboardShellComponent),
     canActivate: [authGuard],
@@ -33,10 +43,6 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
-      },
-      {
-        path: 'account-management',
-        loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent)
       },
       {
         path: 'reports',
@@ -53,10 +59,6 @@ export const routes: Routes = [
       {
         path: 'notifications',
         loadComponent: () => import('./features/notifications/notifications.component').then(m => m.NotificationsComponent)
-      },
-      {
-        path: 'dr-review',
-        loadComponent: () => import('./features/dr-review/dr-review.component').then(m => m.DrReviewComponent)
       }
     ]
   },

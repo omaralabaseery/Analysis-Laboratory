@@ -11,7 +11,7 @@ import { Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/rou
 export class DashboardShellComponent {
   menuItems = [
     { path: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { path: '/dashboard/account-management', label: 'Account Management', icon: '👥' },
+    { path: '/account-management', label: 'Account Management', icon: '👥' },
     { path: '/dashboard/reports', label: 'Reports', icon: '📈' },
     { path: '/dashboard/inventory', label: 'Inventory', icon: '📦' },
     { path: '/clinic-management', label: 'Clinic Management', icon: '🏥' },
@@ -19,7 +19,7 @@ export class DashboardShellComponent {
     { path: '/tracing', label: 'Tracing', icon: '🔍' },
     { path: '/dashboard/settings', label: 'Settings', icon: '⚙️' },
     { path: '/dashboard/notifications', label: 'Notifications', icon: '🔔' },
-    { path: '/dashboard/dr-review', label: 'Dr Review', icon: '👨‍⚕️' }
+    { path: '/dr-review', label: 'Dr Review', icon: '👨‍⚕️' }
   ];
 
   constructor(private router: Router) {}
