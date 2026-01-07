@@ -1,4 +1,4 @@
-<div class="login-page">
+<div class="login-page" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
   <app-header></app-header>
   
   <div class="login-content">
@@ -11,47 +11,44 @@
     <div class="login-right">
       <div class="login-card">
         <div class="welcome-section">
-          <h1 class="welcome-title">Welcome Back</h1>
+          <h1 class="welcome-title">{{ translations.login.welcomeBack }}</h1>
+          <p class="welcome-subtitle">{{ translations.login.subtitle }}</p>
         </div>
         
         <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form">
           <div class="form-group">
-            <div class="input-wrapper">
-              <label for="email" class="input-label">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                [(ngModel)]="email"
-                required
-                class="form-input"
-              />
-            </div>
+            <label for="email" class="input-label">{{ translations.login.email }}</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="email"
+              required
+              class="form-input"
+            />
           </div>
           
           <div class="form-group">
-            <div class="input-wrapper">
-              <label for="password" class="input-label">Password</label>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                [(ngModel)]="password"
-                required
-                class="form-input"
-              />
-            </div>
+            <label for="password" class="input-label">{{ translations.login.password }}</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              required
+              class="form-input"
+            />
           </div>
           
           <div class="button-wrapper">
             <button type="submit" [disabled]="!loginForm.valid" class="sign-in-button">
-              Sign in
+              {{ translations.login.signIn }}
             </button>
           </div>
         </form>
         
         <p class="register-link">
-          Don't have an account? <a routerLink="/signup" class="register-link-text">Register</a>
+          {{ translations.login.noAccount }} <a routerLink="/signup" class="register-link-text">{{ translations.login.register }}</a>
         </p>
       </div>
     </div>
@@ -59,17 +56,17 @@
   
   <!-- Decorative lab icons -->
   <div class="lab-icons">
-    <img src="assets/images/lab-tube.png" alt="" class="lab-icon lab-icon-1" />
-    <img src="assets/images/lab-icons-group.png" alt="" class="lab-icon lab-icon-2" />
-    <img src="assets/images/laboratory-icon.png" alt="" class="lab-icon lab-icon-3" />
-    <img src="assets/images/medical-lab-icon.png" alt="" class="lab-icon lab-icon-4" />
-    <img src="assets/images/labs-outline-icon.png" alt="" class="lab-icon lab-icon-5" />
-    <img src="assets/images/lab-panel-icon.png" alt="" class="lab-icon lab-icon-6" />
-    <img src="assets/images/raphael-lab-icon.png" alt="" class="lab-icon lab-icon-7" />
+    <img src="assets/images/lab-tube.svg" alt="" class="lab-icon lab-icon-1" />
+    <img src="assets/images/lab-icons-group.svg" alt="" class="lab-icon lab-icon-2" />
+    <img src="assets/images/laboratory-icon.svg" alt="" class="lab-icon lab-icon-3" />
+    <img src="assets/images/medical-lab-icon.svg" alt="" class="lab-icon lab-icon-4" />
+    <img src="assets/images/labs-outline-icon.svg" alt="" class="lab-icon lab-icon-5" />
+    <img src="assets/images/lab-panel-icon.svg" alt="" class="lab-icon lab-icon-6" />
+    <img src="assets/images/raphael-lab-icon.svg" alt="" class="lab-icon lab-icon-7" />
   </div>
   
   <div class="copyright-text">
-    <p>© 2025 Dr Karim El Swedy All Copyrights Reserved.</p>
-    <p class="powered-by">Powered by Digital Solution.</p>
+    <p>{{ translations.common.copyright }}</p>
+    <p class="powered-by">{{ translations.common.poweredBy }}</p>
   </div>
 </div>

@@ -1,18 +1,83 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { TranslationService, Translations } from '../../shared/services/translation.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
-export class DashboardComponent {
-  stats = [
-    { label: 'Total Accounts', value: '1,234', icon: '👥', color: '#3b82f6' },
-    { label: 'Active Reports', value: '56', icon: '📈', color: '#10b981' },
-    { label: 'Inventory Items', value: '890', icon: '📦', color: '#f59e0b' },
-    { label: 'Pending Reviews', value: '12', icon: '👨‍⚕️', color: '#ef4444' }
-  ];
-}
+export class DashboardComponent implements OnInit, OnDestroy {
+  translations: Translations;
+  currentLanguage: 'en' | 'ar' = 'en';
+  private translationSub?: Subscription;
 
+  // Top row folders (4 folders)
+  topRowFolders = [
+    { 
+      key: 'reports',
+      label: 'Report', 
+      path: '/dashboard/reports',
+      color: '#438DA6', // Teal/blue
+      icon: 'assets/images/folder-report.svg'
+    },
+    { 
+      key: 'labManagement',
+      label: 'Lab Management', 
+      path: '/dashboard/lab-management',
+      color: '#34C759', // Green
+      icon: 'assets/images/folder-lab-management.svg'
+    },
+    { 
+      key: 'accounting',
+      label: 'Accounting', 
+      path: '/dashboard/accounting',
+      color: '#FFCC00', // Orange/yellow
+      icon: 'assets/images/folder-accounting.svg'
+    },
+    { 
+      key: 'clinicManagement',
+      label: 'Clinic Management', 
+      path: '/dashboard/clinic-management',
+      color: '#907CE4', // Purple
+      icon: 'assets/images/folder-clinic-management.svg'
+    }
+  ];
+
+  // Bottom row folders (2 folders, centered)
+  bottomRowFolders = [
+    { 
+      key: 'inventory',
+      label: 'Inventory', 
+      path: '/dashboard/inventory',
+      color: '#FFCC00', // Yellow
+      icon: 'assets/images/folder-inventory.svg'
+    },
+    { 
+      key: 'settings',
+      label: 'Setting', 
+      path: '/dashboard/settings',
+      color: '#0088FF', // Dark blue
+      icon: 'assets/images/folder-settings.svg'
+    }
+  ];
+
+  constructor(public translationService: TranslationService) {
+    this.translations = this.translationService.getTranslations();
+    this.currentLanguage = this.translationService.getCurrentLanguageValue();
+  }
+
+  ngOnInit() {
+    this.translationSub = this.translationService.getCurrentLanguage().subscribe((lang: 'en' | 'ar') => {
+      this.currentLanguage = lang;
+      this.translations = this.translationService.getTranslations();
+    });
+  }
+
+  ngOnDestroy() {
+    this.translationSub?.unsubscribe();
+  }
+}

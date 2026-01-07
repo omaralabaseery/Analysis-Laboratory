@@ -5,63 +5,95 @@
   width: 100%;
   min-height: 100vh;
   background: $gradient-background;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
+  
+  &[dir="rtl"] {
+    direction: rtl;
+  }
 }
 
 .login-content {
-  display: flex;
-  gap: $spacing-176;
-  align-items: center;
-  justify-content: flex-start;
-  padding: $spacing-254 0 0 $spacing-188;
   position: relative;
-  z-index: 1;
-  max-width: 1440px;
+  width: 100%;
+  max-width: 90vw;
   margin: 0 auto;
+  padding: 8vh 2vw 0;
+  display: flex;
+  gap: 8vw;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  overflow: visible;
+  
+  [dir="rtl"] & {
+    flex-direction: row-reverse; // Reverse logo and form positions in RTL
+  }
 }
 
 .login-left {
   flex-shrink: 0;
+  overflow: visible;
+  margin-right: -3vw; // Move logo a bit to the left
 }
 
 .logo-card {
-  display: inline-grid;
-  grid-template-columns: max-content;
-  grid-template-rows: max-content;
-  justify-items: start;
+  width: 12vw;
+  height: 12vw;
+  max-width: 180px;
+  max-height: 180px;
+  min-width: 120px;
+  min-height: 120px;
+  position: relative;
+  z-index: 5;
 }
 
 .login-right {
   flex-shrink: 0;
+  overflow: visible;
+  margin-left: 3vw; // Move form a bit to the right
 }
 
 .login-card {
   background: $color-white;
-  width: $login-card-width;
-  height: $login-card-height;
+  width: 36vw;
+  max-width: 550px;
+  min-width: 380px;
   border-radius: $border-radius-24;
   box-shadow: $shadow-card;
-  padding: 0;
+  padding: 45px 40px 25px 40px; // Reduced bottom padding to account for register link
   position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
 
 .welcome-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: $spacing-44;
-  margin-bottom: 0;
+  margin-bottom: 35px;
+  text-align: center;
 }
 
 .welcome-title {
   font-family: $font-montserrat;
   font-weight: $font-weight-regular;
-  font-size: $font-size-24;
+  font-size: 24px; // Exact from Figma
   text-align: center;
   background: $gradient-welcome-text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  margin: 0 0 8px 0;
+  line-height: normal;
+}
+
+.welcome-subtitle {
+  font-family: $font-montserrat;
+  font-weight: $font-weight-light;
+  font-size: 15px;
+  color: rgba(77, 77, 77, 0.7);
+  text-align: center;
   margin: 0;
   line-height: normal;
 }
@@ -69,93 +101,100 @@
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: $spacing-6;
-  align-items: center;
-  padding: 0 $spacing-32;
+  gap: 20px; // Increased space between email and password
   width: 100%;
-  margin-top: $spacing-133;
+  overflow: visible;
+  align-items: center;
+  flex: 1; // Take available space
 }
 
 .form-group {
-  position: relative;
-  width: 100%;
-  max-width: $input-width;
-  margin-top: 14.5px;
-  
-  &:first-child {
-    margin-top: 0;
-  }
-  
-  &:nth-child(2) {
-    margin-top: 13.5px;
-  }
-}
-
-.input-wrapper {
   position: relative;
   width: 100%;
 }
 
 .input-label {
   position: absolute;
-  left: $spacing-51;
-  top: 0;
-  background: $color-white-bg;
-  padding: 5px;
+  left: 16px;
+  top: -10px; // Position label on the border edge
+  background: $color-white;
+  padding: 0 4px;
   font-family: $font-montserrat;
   font-weight: $font-weight-light;
-  font-size: $font-size-18;
+  font-size: 18px; // Exact from Figma
   color: $color-text;
   z-index: 1;
   line-height: normal;
-  height: 30px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  
+  [dir="rtl"] & {
+    left: auto;
+    right: 16px;
+  }
 }
 
 .form-input {
   width: 100%;
-  height: $input-height;
-  border: 0.5px solid $color-text;
-  border-radius: $border-radius-24;
-  padding: 0 $spacing-51;
-  padding-top: 34.5px;
+  height: 50px; // Previous working size
+  border: 0.5px solid $color-text; // Figma shape
+  border-radius: 24px; // Figma shape
+  padding: 0 16px;
+  padding-top: 0; // No extra padding, text starts normally
   font-family: $font-montserrat;
-  font-size: $font-size-18;
+  font-size: 18px; // Match Figma
   color: $color-text;
   background: transparent;
   box-sizing: border-box;
+  transition: border-color 0.3s;
+  text-align: left;
+  
+  [dir="rtl"] & {
+    text-align: right;
+    padding: 0 16px;
+  }
   
   &:focus {
     outline: none;
-    border-color: darken($color-text, 10%);
+    border-color: $color-text;
+  }
+  
+  &::placeholder {
+    color: rgba(77, 77, 77, 0.5);
   }
 }
 
 .button-wrapper {
-  margin-top: 149px;
+  margin-top: 20px;
   width: 100%;
-  max-width: $button-width;
   display: flex;
   justify-content: center;
-  padding-left: $spacing-72;
 }
 
 .sign-in-button {
   width: 100%;
-  height: $button-height;
+  height: 50px;
   background: $gradient-primary;
   border: none;
-  border-radius: $border-radius-24;
+  border-radius: 12px;
   font-family: $font-montserrat;
-  font-weight: $font-weight-light;
-  font-size: $font-size-20;
+  font-weight: $font-weight-light; // Exact from Figma
+  font-size: 20px; // Exact from Figma
   color: white;
   cursor: pointer;
-  transition: opacity 0.3s;
+  transition: opacity 0.3s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   
   &:hover:not(:disabled) {
     opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
   }
   
   &:disabled {
@@ -165,17 +204,14 @@
 }
 
 .register-link {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 17px;
-  font-family: $font-inria-serif;
-  font-weight: $font-weight-light;
-  font-size: $font-size-20;
-  color: $color-text;
+  margin-top: auto; // Push to bottom
+  padding-top: 30px; // Add space between button and link
   text-align: center;
-  margin: 0;
-  width: 291px;
+  font-family: $font-montserrat; // Changed to Montserrat
+  font-weight: $font-weight-light;
+  font-size: 20px;
+  color: $color-text;
+  width: 100%;
   
   .register-link-text {
     background: $gradient-register-link;
@@ -198,9 +234,11 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  min-height: 100%;
   pointer-events: none;
   z-index: 0;
+  overflow: hidden;
 }
 
 .lab-icon {
@@ -208,52 +246,66 @@
   opacity: 0.5;
   
   &.lab-icon-1 {
-    left: 33px;
-    top: $spacing-254;
-    width: 206px;
-    height: 206px;
+    left: 2%;
+    top: 25%;
+    width: 14vw;
+    height: 14vw;
+    max-width: 200px;
+    max-height: 200px;
   }
   
   &.lab-icon-2 {
-    left: 442px;
-    top: 750px;
-    width: 222px;
-    height: 222px;
+    left: 30%;
+    top: 70%;
+    width: 15vw;
+    height: 15vw;
+    max-width: 220px;
+    max-height: 220px;
   }
   
   &.lab-icon-3 {
-    left: 1233px;
-    top: 188px;
-    width: 193px;
-    height: 202px;
+    right: 5%;
+    top: 18%;
+    width: 13vw;
+    height: 13vw;
+    max-width: 190px;
+    max-height: 200px;
   }
   
   &.lab-icon-4 {
-    left: 28px;
-    top: 829px;
-    width: 237px;
-    height: 237px;
+    left: 2%;
+    top: 77%;
+    width: 16vw;
+    height: 16vw;
+    max-width: 240px;
+    max-height: 240px;
   }
   
   &.lab-icon-5 {
-    left: 365px;
-    top: 387px;
-    width: 188px;
-    height: 188px;
+    left: 25%;
+    top: 36%;
+    width: 13vw;
+    height: 13vw;
+    max-width: 190px;
+    max-height: 190px;
   }
   
   &.lab-icon-6 {
-    left: 265px;
-    top: 115px;
-    width: 202px;
-    height: 202px;
+    left: 18%;
+    top: 11%;
+    width: 14vw;
+    height: 14vw;
+    max-width: 200px;
+    max-height: 200px;
   }
   
   &.lab-icon-7 {
-    left: 1152px;
-    top: 759px;
-    width: 302px;
-    height: 302px;
+    right: 8%;
+    top: 70%;
+    width: 21vw;
+    height: 21vw;
+    max-width: 300px;
+    max-height: 300px;
   }
 }
 
@@ -261,21 +313,65 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 62px;
+  bottom: 3vh;
   text-align: center;
   font-family: $font-montserrat, $font-playfair;
   font-weight: $font-weight-medium;
-  font-size: $font-size-16;
+  font-size: clamp(12px, 1vw, 14px);
   color: $color-text;
-  line-height: $spacing-20;
+  line-height: 1.4;
+  width: 100%;
+  max-width: 500px;
+  z-index: 5;
+  padding: 0 20px;
+  box-sizing: border-box;
   
   p {
     margin: 0;
-    font-size: $font-size-16;
     
     &.powered-by {
       color: $color-text-light;
-      margin-top: 0;
+      margin-top: 4px;
     }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1200px) {
+  .login-content {
+    gap: 6vw;
+    padding: 6vh 2vw 0;
+  }
+  
+  .login-card {
+    width: 42vw;
+    padding: 3vw 2.5vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-content {
+    flex-direction: column;
+    align-items: center;
+    padding: 5vh 4vw 0;
+    gap: 5vh;
+  }
+  
+  .logo-card {
+    width: 20vw;
+    height: 20vw;
+    min-width: 100px;
+    min-height: 100px;
+  }
+  
+  .login-card {
+    width: 90vw;
+    min-width: 320px;
+    max-width: 450px;
+    padding: 5vh 5vw;
+  }
+  
+  .lab-icon {
+    display: none;
   }
 }

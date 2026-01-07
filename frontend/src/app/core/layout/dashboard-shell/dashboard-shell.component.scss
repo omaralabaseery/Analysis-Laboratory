@@ -1,90 +1,22 @@
-.dashboard-container {
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
-}
+@import '../../../shared/styles/_design-tokens';
 
-.sidebar {
-  width: 250px;
-  background: #1e293b;
-  color: white;
+.dashboard-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: $gradient-background;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-
-  .sidebar-header {
-    padding: 1.5rem;
-    border-bottom: 1px solid #334155;
-
-    h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-  }
-
-  .sidebar-nav {
-    flex: 1;
-    padding: 1rem 0;
-    overflow-y: auto;
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      padding: 0.75rem 1.5rem;
-      color: #cbd5e1;
-      text-decoration: none;
-      transition: all 0.3s;
-      cursor: pointer;
-
-      .icon {
-        margin-right: 0.75rem;
-        font-size: 1.25rem;
-      }
-
-      .label {
-        font-size: 0.95rem;
-      }
-
-      &:hover {
-        background: #334155;
-        color: white;
-      }
-
-      &.active {
-        background: #3b82f6;
-        color: white;
-      }
-    }
-  }
-
-  .sidebar-footer {
-    padding: 1rem;
-    border-top: 1px solid #334155;
-
-    .logout-btn {
-      width: 100%;
-      padding: 0.75rem;
-      background: #ef4444;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.3s;
-
-      &:hover {
-        background: #dc2626;
-      }
-    }
+  
+  &[dir="rtl"] {
+    direction: rtl;
   }
 }
 
 .main-content {
   flex: 1;
+  position: relative;
+  z-index: 1;
   overflow-y: auto;
-  background: #f8fafc;
-  padding: 2rem;
 }
-

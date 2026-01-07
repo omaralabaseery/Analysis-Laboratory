@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { LogoComponent } from '../../../shared/components/logo/logo.component';
+import { TranslationService } from '../../../shared/services/translation.service';
 
 @Component({
   selector: 'app-header',
@@ -10,10 +12,22 @@ import { LogoComponent } from '../../../shared/components/logo/logo.component';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-  // Language selector functionality can be added here
+  @Input() showText: boolean = false; // Show text next to logo (for dashboard)
+  @Input() showLogout: boolean = false; // Show logout button (for dashboard)
+  
+  constructor(
+    public translationService: TranslationService,
+    private router: Router
+  ) {}
+  
   onLanguageClick() {
-    // TODO: Implement language selection
-    console.log('Language selector clicked');
+    this.translationService.toggleLanguage();
+  }
+  
+  onLogoutClick() {
+    localStorage.removeItem('isAuthenticated');
+    this.router.navigate(['/login']);
   }
 }
+
 

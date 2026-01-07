@@ -1,16 +1,38 @@
-<div class="dashboard">
-  <h1>Dashboard</h1>
-  <div class="stats-grid">
-    <div *ngFor="let stat of stats" class="stat-card" [style.border-left-color]="stat.color">
-      <div class="stat-icon">{{ stat.icon }}</div>
-      <div class="stat-content">
-        <div class="stat-value">{{ stat.value }}</div>
-        <div class="stat-label">{{ stat.label }}</div>
+<div class="dashboard-page" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+  <div class="dashboard-content">
+    <div class="folders-container">
+      <!-- Top row: 4 folders -->
+      <div class="folders-row folders-row-top">
+        <a
+          *ngFor="let folder of topRowFolders"
+          [routerLink]="folder.path"
+          class="folder-card"
+        >
+          <img [src]="folder.icon" [alt]="folder.label" class="folder-image" />
+        </a>
+      </div>
+      
+      <!-- Bottom row: 2 folders centered -->
+      <div class="folders-row folders-row-bottom">
+        <a
+          *ngFor="let folder of bottomRowFolders"
+          [routerLink]="folder.path"
+          class="folder-card"
+        >
+          <img [src]="folder.icon" [alt]="folder.label" class="folder-image" />
+        </a>
       </div>
     </div>
   </div>
-  <div class="dashboard-content">
-    <p>Welcome to the Poultry Labs Dashboard. Select a menu item to get started.</p>
+  
+  <!-- Decorative lab icons -->
+  <div class="lab-icons">
+    <img src="assets/images/lab-tube.svg" alt="" class="lab-icon lab-icon-1" />
+    <img src="assets/images/lab-icons-group.svg" alt="" class="lab-icon lab-icon-2" />
+    <img src="assets/images/laboratory-icon.svg" alt="" class="lab-icon lab-icon-3" />
+    <img src="assets/images/medical-lab-icon.svg" alt="" class="lab-icon lab-icon-4" />
+    <img src="assets/images/labs-outline-icon.svg" alt="" class="lab-icon lab-icon-5" />
+    <img src="assets/images/lab-panel-icon.svg" alt="" class="lab-icon lab-icon-6" />
+    <img src="assets/images/raphael-lab-icon.svg" alt="" class="lab-icon lab-icon-7" />
   </div>
 </div>
-

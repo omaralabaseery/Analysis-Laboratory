@@ -1,58 +1,108 @@
-<div class="signup-container">
-  <div class="signup-card">
-    <h1>Sign Up</h1>
-    <form (ngSubmit)="onSubmit()" #signupForm="ngForm">
-      <div class="form-group">
-        <label for="name">Full Name</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          [(ngModel)]="name"
-          required
-          placeholder="Enter your full name"
-        />
+<div class="signup-page" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+  <app-header></app-header>
+  
+  <div class="signup-content">
+    <div class="signup-left">
+      <div class="logo-card">
+        <app-logo size="large"></app-logo>
       </div>
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          [(ngModel)]="email"
-          required
-          placeholder="Enter your email"
-        />
+    </div>
+    
+    <div class="signup-right">
+      <div class="signup-card">
+        <div class="welcome-section">
+          <h1 class="welcome-title">{{ translations.signup.createNewAccount }}</h1>
+          <p class="welcome-subtitle">{{ translations.signup.subtitle }}</p>
+        </div>
+        
+        <form (ngSubmit)="onSubmit()" #signupForm="ngForm" class="signup-form">
+          <div class="form-group">
+            <label for="name" class="input-label">{{ translations.signup.fullName }}</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="name"
+              required
+              class="form-input"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="input-label">{{ translations.signup.email }}</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="email"
+              required
+              class="form-input"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="phone" class="input-label">{{ translations.signup.phoneNumber }}</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="phone"
+              required
+              class="form-input"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="password" class="input-label">{{ translations.signup.password }}</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              required
+              class="form-input"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="confirmPassword" class="input-label">{{ translations.signup.confirmPassword }}</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              required
+              class="form-input"
+            />
+          </div>
+          
+          <div class="button-wrapper">
+            <button type="submit" [disabled]="!signupForm.valid || password !== confirmPassword" class="sign-up-button">
+              {{ translations.signup.signUp }}
+            </button>
+          </div>
+        </form>
+        
+        <p class="login-link">
+          {{ translations.signup.haveAccount }} <a routerLink="/login" class="login-link-text">{{ translations.signup.login }}</a>
+        </p>
       </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          [(ngModel)]="password"
-          required
-          placeholder="Enter your password"
-        />
-      </div>
-      <div class="form-group">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          name="confirmPassword"
-          [(ngModel)]="confirmPassword"
-          required
-          placeholder="Confirm your password"
-        />
-      </div>
-      <button type="submit" [disabled]="!signupForm.valid || password !== confirmPassword">
-        Sign Up
-      </button>
-    </form>
-    <p class="login-link">
-      Already have an account? <a routerLink="/login">Login</a>
-    </p>
+    </div>
+  </div>
+  
+  <!-- Decorative lab icons -->
+  <div class="lab-icons">
+    <img src="assets/images/lab-tube.svg" alt="" class="lab-icon lab-icon-1" />
+    <img src="assets/images/lab-icons-group.svg" alt="" class="lab-icon lab-icon-2" />
+    <img src="assets/images/laboratory-icon.svg" alt="" class="lab-icon lab-icon-3" />
+    <img src="assets/images/medical-lab-icon.svg" alt="" class="lab-icon lab-icon-4" />
+    <img src="assets/images/labs-outline-icon.svg" alt="" class="lab-icon lab-icon-5" />
+    <img src="assets/images/lab-panel-icon.svg" alt="" class="lab-icon lab-icon-6" />
+    <img src="assets/images/raphael-lab-icon.svg" alt="" class="lab-icon lab-icon-7" />
+  </div>
+  
+  <div class="copyright-text">
+    <p>{{ translations.common.copyright }}</p>
+    <p class="powered-by">{{ translations.common.poweredBy }}</p>
   </div>
 </div>
-

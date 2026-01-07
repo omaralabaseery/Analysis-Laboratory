@@ -24,6 +24,10 @@ export const routes: Routes = [
         loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent)
       },
       {
+        path: 'accounting',
+        loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent)
+      },
+      {
         path: 'reports',
         loadComponent: () => import('./features/reports/reports.component').then(m => m.ReportsComponent)
       },

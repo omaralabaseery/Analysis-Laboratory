@@ -1,58 +1,218 @@
-.dashboard {
-  h1 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: #1e293b;
-  }
+@import '../../shared/styles/_design-tokens';
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-
-    .stat-card {
-      background: white;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      border-left: 4px solid;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-
-      .stat-icon {
-        font-size: 2.5rem;
-      }
-
-      .stat-content {
-        flex: 1;
-
-        .stat-value {
-          font-size: 2rem;
-          font-weight: 700;
-          color: #1e293b;
-          margin-bottom: 0.25rem;
-        }
-
-        .stat-label {
-          font-size: 0.875rem;
-          color: #64748b;
-        }
-      }
-    }
-  }
-
-  .dashboard-content {
-    background: white;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-
-    p {
-      color: #64748b;
-      font-size: 1.125rem;
-    }
+.dashboard-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 100px); // Account for header height
+  background: $gradient-background;
+  overflow-x: hidden;
+  padding: 60px 20px;
+  box-sizing: border-box;
+  
+  &[dir="rtl"] {
+    direction: rtl;
   }
 }
 
+.dashboard-content {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 5;
+}
+
+.folders-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 100px; // Vertical gap between rows (from Figma: 521.5 - 421.5 = 100px)
+  padding: 20px 0;
+}
+
+.folders-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px; // Horizontal gap between folders (from Figma: 410-350, 750-690, 1090-1030 = 60px)
+  flex-wrap: wrap;
+}
+
+.folders-row-top {
+  // Top row: 4 folders
+}
+
+.folders-row-bottom {
+  // Bottom row: 2 folders, centered
+  // Already centered by flexbox justify-content: center
+}
+
+@media (max-width: 1400px) {
+  .folders-container {
+    gap: 80px;
+  }
+  
+  .folders-row {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .folders-container {
+    gap: 60px;
+  }
+  
+  .folders-row {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .folders-container {
+    gap: 50px;
+  }
+  
+  .folders-row {
+    gap: 30px;
+  }
+  
+  .folders-row-top {
+    // On mobile, show 2 folders per row
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .folders-container {
+    gap: 40px;
+  }
+  
+  .folders-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+.folder-card {
+  position: relative;
+  width: 280px;
+  height: 220px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: 10px 10px 85px 0px rgba(0, 0, 0, 0.2);
+  display: block;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  overflow: visible;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 15px 15px 100px 0px rgba(0, 0, 0, 0.25);
+  }
+  
+  &:active {
+    transform: translateY(-2px);
+  }
+}
+
+.folder-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lab-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.lab-icon {
+  position: absolute;
+  opacity: 0.5;
+  
+  &.lab-icon-1 {
+    left: 42%;
+    top: 12.5%;
+    width: 20%;
+    height: auto;
+    max-width: 288px;
+    max-height: 288px;
+  }
+  
+  &.lab-icon-2 {
+    left: 49%;
+    top: 77%;
+    width: 16.6%;
+    height: auto;
+    max-width: 239px;
+    max-height: 239px;
+  }
+  
+  &.lab-icon-3 {
+    right: 7%;
+    top: 10%;
+    width: 10.6%;
+    height: auto;
+    max-width: 153px;
+    max-height: 160px;
+  }
+  
+  &.lab-icon-4 {
+    left: 8%;
+    top: 74%;
+    width: 16.3%;
+    height: auto;
+    max-width: 235px;
+    max-height: 235px;
+  }
+  
+  &.lab-icon-5 {
+    left: 2.3%;
+    top: 50%;
+    width: 16.6%;
+    height: auto;
+    max-width: 239px;
+    max-height: 239px;
+  }
+  
+  &.lab-icon-6 {
+    left: 4.1%;
+    top: 13.3%;
+    width: 10.8%;
+    height: auto;
+    max-width: 156px;
+    max-height: 156px;
+  }
+  
+  &.lab-icon-7 {
+    right: 8%;
+    top: 64.4%;
+    width: 17.6%;
+    height: auto;
+    max-width: 253px;
+    max-height: 253px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lab-icon {
+    display: none;
+  }
+  
+  .folders-grid {
+    gap: 40px 30px;
+  }
+  
+  .folder-card {
+    width: 100%;
+    max-width: 280px;
+  }
+}
