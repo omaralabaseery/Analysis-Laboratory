@@ -1,5 +1,112 @@
 <div class="settings">
-  <h1>{{ title }}</h1>
-  <p>Configure application settings here.</p>
-</div>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>Setting</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.png" alt="User" />
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Main Content Card -->
+  <div class="main-content-card">
+    <div class="settings-layout">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Account Details Card -->
+        <div class="account-details-card">
+          <h2>Account Details</h2>
+          <div class="details-list">
+            <div class="detail-item">
+              <span class="detail-label">Name:</span>
+              <span class="detail-value">{{ accountDetails.name }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value">{{ accountDetails.email }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Role:</span>
+              <span class="detail-value">{{ accountDetails.role }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Department:</span>
+              <span class="detail-value">{{ accountDetails.department }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Employee ID:</span>
+              <span class="detail-value">{{ accountDetails.employeeId }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- General Settings Card -->
+        <div class="general-settings-card">
+          <h2>General Settings</h2>
+          <div class="settings-list">
+            <div class="setting-item">
+              <label class="setting-label">Company Name:</label>
+              <input 
+                type="text" 
+                class="setting-input" 
+                [(ngModel)]="generalSettings.companyName" />
+            </div>
+            <div class="setting-item">
+              <label class="setting-label">Language:</label>
+              <select 
+                class="setting-select" 
+                [(ngModel)]="generalSettings.language">
+                <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label class="setting-label">Date/Time Format:</label>
+              <select 
+                class="setting-select" 
+                [(ngModel)]="generalSettings.dateTimeFormat">
+                <option *ngFor="let format of dateFormats" [value]="format">{{ format }}</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label class="setting-label">Theme:</label>
+              <select 
+                class="setting-select" 
+                [(ngModel)]="generalSettings.theme">
+                <option *ngFor="let theme of themes" [value]="theme">{{ theme }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <div class="profile-section">
+          <div class="profile-image">
+            <!-- Profile image placeholder - you can replace with actual image -->
+          </div>
+          <button class="upload-button" (click)="onUploadPhoto()">
+            Upload/Change Photo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

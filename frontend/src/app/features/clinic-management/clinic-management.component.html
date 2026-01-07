@@ -1,5 +1,209 @@
 <div class="clinic-management">
-  <h1>{{ title }}</h1>
-  <p>Manage clinic operations and records here.</p>
-</div>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>Clinic Management</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.png" alt="User" />
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Main Content Card -->
+  <div class="main-content-card">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+    <div *ngFor="let card of summaryCards" class="summary-card">
+      <div class="card-icon" [style.background-color]="card.iconBg">
+        <img *ngIf="card.icon === 'calendar'" src="assets/images/totalapp.svg" alt="Total Appointments" />
+        <img *ngIf="card.icon === 'clock'" src="assets/images/upcoming.svg" alt="Upcoming" />
+        <img *ngIf="card.icon === 'alert' && card.label === 'Today'" src="assets/images/today.svg" alt="Today" />
+        <img *ngIf="card.icon === 'alert' && card.label === 'Cancelled'" src="assets/images/cancelled.svg" alt="Cancelled" />
+      </div>
+      <div class="card-content">
+        <p class="card-label">{{ card.label }}</p>
+        <p class="card-value">{{ card.value }}</p>
+      </div>
+      <div class="card-change" [class.change-green]="card.changeColor === 'green'" [class.change-red]="card.changeColor === 'red'">
+        {{ card.change }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Search and Filter Bar -->
+  <div class="search-filter-bar">
+    <div class="search-container">
+      <svg class="search-icon" width="45" height="45" viewBox="0 0 45 45" fill="none">
+        <circle cx="20" cy="20" r="15" stroke="#4d4d4d" stroke-width="2"/>
+        <path d="M30 30L38 38" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Search item ...." 
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+      />
+    </div>
+    <button class="filter-button" (click)="onFilterChange()">
+      <svg class="filter-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M4 8H28M8 16H24M12 24H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>{{ filterValue }}</span>
+      <svg class="chevron-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M8 12L16 20L24 12" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Appointment List Table -->
+  <div class="table-container">
+    <div class="table-header">
+      <div class="table-header-content">
+        <div class="header-title">
+          <h2>Appointment List</h2>
+        </div>
+        <div class="action-buttons">
+          <button class="btn-export" (click)="onExport()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4M12 16L8 12M12 16L16 12M4 20H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Export</span>
+          </button>
+          <button class="btn-add-request" (click)="onAddRequest()">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none">
+              <path d="M9.5 4V16M3.5 10H15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Add Request</span>
+          </button>
+          <button class="btn-pdf" (click)="onExportPdf()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4M12 16L8 12M12 16L16 12M4 20H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Pdf</span>
+          </button>
+          <button class="btn-add-appointment" (click)="onAddAppointment()">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none">
+              <path d="M9.5 4V16M3.5 10H15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Add Appointment</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>Appointment ID</th>
+            <th>Patient Name</th>
+            <th>Contact</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let appointment of appointments">
+            <td class="appointment-id">{{ appointment.id }}</td>
+            <td>
+              <div class="patient-info">
+                <div class="avatar" [style.background-color]="appointment.avatarBg">
+                  {{ appointment.avatarText }}
+                </div>
+                <div class="patient-details">
+                  <p class="patient-name">{{ appointment.patientName }}</p>
+                  <p class="contact-name">{{ appointment.contactName }}</p>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="contact-cell">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z" stroke="#4d4d4d" stroke-width="2"/>
+                </svg>
+                <span>{{ appointment.contact }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="date-cell">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                  <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>{{ appointment.date }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="time-cell">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="#4d4d4d" stroke-width="2"/>
+                  <path d="M12 6V12L16 14" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>{{ appointment.time }}</span>
+              </div>
+            </td>
+            <td>{{ appointment.reason }}</td>
+            <td>
+              <div class="status-badge" [ngClass]="getStatusBadgeClass(appointment.status)">
+                <span class="status-dot"></span>
+                <span>{{ appointment.status }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="action-buttons-cell">
+                <button class="action-btn" (click)="onView(appointment)" title="View">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#4d4d4d" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3" stroke="#4d4d4d" stroke-width="2"/>
+                  </svg>
+                </button>
+                <button class="action-btn" (click)="onEdit(appointment)" title="Edit">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.5 2.5C18.8978 2.10218 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10218 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10218 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="action-btn" (click)="onDelete(appointment)" title="Delete">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <p class="pagination-info">Showing {{ appointments.length }} of {{ totalItems }} employees</p>
+      <div class="pagination-controls">
+        <button class="pagination-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">Previous</button>
+        <button class="pagination-btn" [class.active]="currentPage === 1" (click)="goToPage(1)">1</button>
+        <button class="pagination-btn" [class.active]="currentPage === 2" (click)="goToPage(2)">2</button>
+        <button class="pagination-btn" [disabled]="currentPage === 2" (click)="goToPage(currentPage + 1)">next</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>

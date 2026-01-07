@@ -1,5 +1,114 @@
 <div class="account-management">
-  <h1>{{ title }}</h1>
-  <p>Manage user accounts and permissions here.</p>
-</div>
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>Account Management</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.png" alt="User" />
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- Main Content Card -->
+  <div class="main-content-card">
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+    <div *ngFor="let card of summaryCards" class="summary-card">
+      <div class="card-icon" [style.background-color]="card.iconBg">
+        <img *ngIf="card.icon === 'revenue'" src="assets/images/meteor-icons_arrow-trend-up.svg" alt="Total Revenue" />
+        <img *ngIf="card.icon === 'expenses'" src="assets\images\mdi_clock-time-eight-outline.svg" alt="Total Expenses" />
+        <img *ngIf="card.icon === 'pending'" src="assets/images/totalexp.svg" alt="Pending Payments" />
+        <img *ngIf="card.icon === 'profit'" src="assets/images/mdi_dollar.svg" alt="Net Profit" />
+      </div>
+      <div class="card-content">
+        <p class="card-label">{{ card.label }}</p>
+        <p class="card-value">{{ card.value }}</p>
+      </div>
+      <div class="card-change" [class.change-green]="card.changeColor === 'green'" [class.change-red]="card.changeColor === 'red'">
+        {{ card.change }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions Table -->
+  <div class="table-container">
+    <div class="table-header">
+      <div class="table-header-content">
+        <div class="header-title">
+          <h2>Recent Transactions</h2>
+        </div>
+        <div class="action-buttons">
+          <button class="btn-export" (click)="onExport()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4M12 16L8 12M12 16L16 12M4 20H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Export</span>
+          </button>
+          <button class="btn-add-transaction" (click)="onAddTransaction()">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none">
+              <path d="M9.5 4V16M3.5 10H15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Add Transaction</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of transactions">
+            <td class="transaction-id">{{ transaction.id }}</td>
+            <td>{{ transaction.date }}</td>
+            <td>{{ transaction.description }}</td>
+            <td>{{ transaction.category }}</td>
+            <td>
+              <div class="type-badge" [ngClass]="getTypeBadgeClass(transaction.type)">
+                {{ transaction.type }}
+              </div>
+            </td>
+            <td>{{ transaction.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <p class="pagination-info">Showing {{ (currentPage - 1) * itemsPerPage + 1 }}-{{ Math.min(currentPage * itemsPerPage, totalItems) }} of {{ totalItems }} entries</p>
+      <div class="pagination-controls">
+        <button class="pagination-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">Previous</button>
+        <button class="pagination-btn" [class.active]="currentPage === 1" (click)="goToPage(1)">1</button>
+        <button class="pagination-btn" [class.active]="currentPage === 2" (click)="goToPage(2)">2</button>
+        <button class="pagination-btn" [class.active]="currentPage === 3" (click)="goToPage(3)">3</button>
+        <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">Next</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>

@@ -1,12 +1,355 @@
+// Design Tokens (inline to avoid import issues)
+$gradient-background: linear-gradient(121.04deg, #E8F2F1 -3.79%, #D2DFFA 107.4%);
+$color-text: #4d4d4d;
+$font-montserrat: 'Montserrat', sans-serif;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
+
 .notifications {
-  h1 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    color: #1e293b;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  background: linear-gradient(121.04deg, #E8F2F1 -3.79%, #D2DFFA 107.4%);
+  font-family: $font-montserrat;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1385px;
+    height: 1100px;
+    background: linear-gradient(113.52deg, #84B7EA 23.44%, #5D87FF 100%);
+    mask-image: url('../../../assets/images/Vector 2.svg');
+    mask-size: 100% 100%;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 1;
   }
 
-  p {
-    color: #64748b;
+  // Header Section
+  .header-section {
+    margin-bottom: 10px;
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 15px;
+
+      .back-button {
+        width: 48px;
+        height: 48px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 40px;
+        margin-top: 40px;
+
+        &:hover {
+          opacity: 0.7;
+        }
+
+        img {
+          width: 60px;
+          height: 60px;
+        }
+
+        svg {
+          width: 48px;
+          height: 48px;
+        }
+      }
+
+      .title-container {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+
+        h1 {
+          border: 0.5px solid $color-text;
+          padding: 6px 12px;
+          border-radius: 16px;
+          font-size: 36px;
+          font-style: normal;
+          font-weight: 400;
+          font-family: $font-montserrat;
+          line-height: normal;
+          color: var(--text, #4D4D4D);
+          text-align: center;
+          margin: 30px 0 0 50px;
+          min-width: 400px;
+          height: 45px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .header-icons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        .icon-button {
+          width: 36px;
+          height: 36px;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            opacity: 0.7;
+          }
+
+          img {
+            width: 30px;
+            height: 36px;
+          }
+
+          svg {
+            width: 36px;
+            height: 36px;
+          }
+        }
+
+        .user-avatar {
+          width: 65px;
+          height: 65px;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: $shadow-logo;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+  }
+
+  // Main Content Card
+  .main-content-card {
+    background: white !important;
+    background-color: white !important;
+    border-radius: 24px;
+    border: 0.5px solid var(--text, #4D4D4D);
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.15);
+    padding: 24px;
+    margin: 30px auto 0;
+    max-width: 1350px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  // Search and Filter Section
+  .search-filter-section {
+    margin-bottom: 24px;
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      .search-container {
+        flex: 1;
+        background: #f4f4f4;
+        border: 0.5px solid $color-text;
+        border-radius: 8px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+
+        .search-icon {
+          width: 20px;
+          height: 20px;
+          flex-shrink: 0;
+          color: $color-text;
+        }
+
+        .search-input {
+          flex: 1;
+          border: none;
+          background: transparent;
+          font-size: 14px;
+          font-weight: 300;
+          color: $color-text;
+          outline: none;
+          font-family: $font-montserrat;
+
+          &::placeholder {
+            color: $color-text;
+            opacity: 0.7;
+          }
+        }
+      }
+
+      .action-buttons-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-shrink: 0;
+
+        .btn-unread-count {
+          padding: 12px 16px;
+          background: #ff383c;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: $font-weight-medium;
+          font-family: $font-montserrat;
+          cursor: pointer;
+          transition: opacity 0.2s;
+
+          &:hover {
+            opacity: 0.9;
+          }
+        }
+
+        .btn-mark-all-read {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 12px 16px;
+          background: #f4f4f4;
+          border: 0.5px solid $color-text;
+          border-radius: 8px;
+          color: $color-text;
+          font-size: 14px;
+          font-weight: $font-weight-medium;
+          font-family: $font-montserrat;
+          cursor: pointer;
+          transition: all 0.2s;
+
+          svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          &:hover {
+            background: #e9e9e9;
+          }
+        }
+      }
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+
+      .filter-btn {
+        padding: 8px 16px;
+        border: 0.5px solid $color-text;
+        border-radius: 8px;
+        background: white;
+        color: $color-text;
+        font-size: 14px;
+        font-weight: $font-weight-medium;
+        font-family: $font-montserrat;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #f4f4f4;
+        }
+
+        &.active {
+          background: #e8f2f1;
+          box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+          border-color: #0088ff;
+        }
+      }
+    }
+  }
+
+  // Notifications List
+  .notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .notification-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: all 0.2s;
+
+      &:hover {
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      &.read {
+        opacity: 0.8;
+      }
+
+      .notification-content {
+        .notification-title {
+          font-size: 16px;
+          font-weight: $font-weight-medium;
+          color: $color-text;
+          margin: 0 0 12px 0;
+          font-family: $font-montserrat;
+        }
+
+        .notification-body {
+          font-size: 14px;
+          font-weight: $font-weight-regular;
+          color: $color-text;
+          line-height: 1.5;
+          margin: 0 0 16px 0;
+          font-family: $font-montserrat;
+        }
+
+        .notification-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .notification-time {
+            font-size: 12px;
+            font-weight: $font-weight-regular;
+            color: $color-text;
+            font-family: $font-montserrat;
+          }
+
+          .notification-date {
+            font-size: 12px;
+            font-weight: $font-weight-regular;
+            color: $color-text;
+            font-family: $font-montserrat;
+          }
+        }
+      }
+    }
   }
 }
-
