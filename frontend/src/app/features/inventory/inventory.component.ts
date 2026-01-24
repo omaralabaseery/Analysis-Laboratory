@@ -1,13 +1,197 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-inventory',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './inventory.component.html',
   styleUrl: './inventory.component.scss'
 })
 export class InventoryComponent {
   title = 'Inventory';
+  searchTerm = '';
+  selectedCategory = 'All Category';
+  showAddItemModal = false;
+  showAddCategoryModal = false;
+
+  summaryCards = [
+    { label: 'Total Item', value: '178', change: '+15.3%', icon: 'cube', accent: 'blue' },
+    { label: 'Low Stock', value: '9', change: '+15.3%', icon: 'chart', accent: 'orange' },
+    { label: 'Pending Order', value: '23', change: '+15.3%', icon: 'cart', accent: 'purple' },
+    { label: 'Critical', value: '3', change: '-5%', icon: 'alert', accent: 'red' }
+  ];
+
+  categories = ['All Category', 'PCR Test Kits', 'Sampling', 'Reagents', 'Consumables'];
+
+  inventoryItems = [
+    {
+      name: 'PCR Test Kits',
+      code: 'INV-001',
+      category: 'Consumables',
+      status: 'Low',
+      statusTone: 'low',
+      stockPercent: 25,
+      min: 50,
+      max: 1000,
+      supplier: 'Medical Supplies Co',
+      lastRestocked: '2024-11-05',
+      expiryDate: '2026-01-31'
+    },
+    {
+      name: 'Sample Collection Tubes',
+      code: 'INV-002',
+      category: 'Consumables',
+      status: 'Good',
+      statusTone: 'good',
+      stockPercent: 60,
+      min: 200,
+      max: 1000,
+      supplier: 'Lab Solutions Inc',
+      lastRestocked: '2024-11-05',
+      expiryDate: '2026-01-31'
+    },
+    {
+      name: 'Sensitivity Test Strips',
+      code: 'INV-003',
+      category: 'Testing Kits',
+      status: 'Critical',
+      statusTone: 'critical',
+      stockPercent: 15,
+      min: 15,
+      max: 100,
+      supplier: 'Medical Supplies Co',
+      lastRestocked: '2024-11-05',
+      expiryDate: '2026-01-31'
+    },
+    {
+      name: 'Sterile Gloves',
+      code: 'INV-004',
+      category: 'Consumables',
+      status: 'Good',
+      statusTone: 'good',
+      stockPercent: 55,
+      min: 100,
+      max: 1000,
+      supplier: 'Lab Equipment Ltd',
+      lastRestocked: '2024-11-05',
+      expiryDate: '2026-01-31'
+    },
+    {
+      name: 'ELISA Kits',
+      code: 'INV-005',
+      category: 'Consumables',
+      status: 'Good',
+      statusTone: 'good',
+      stockPercent: 70,
+      min: 50,
+      max: 100,
+      supplier: 'Lab Solutions Inc',
+      lastRestocked: '2024-11-05',
+      expiryDate: '2026-01-31'
+    }
+  ];
+
+  categoryCards = [
+    { name: 'Extraction Kit', accent: 'blue', code: 'INV-001', stock: '226/300', expiry: '2026-01-31' },
+    { name: 'Real time PCR', accent: 'purple', code: 'INV-002', stock: '221/300', expiry: '2026-01-31' },
+    { name: 'Primer', accent: 'green', code: 'INV-003', stock: '220/300', expiry: '2026-01-31' },
+    { name: 'qPCR', accent: 'orange', code: 'INV-004', stock: '224/300', expiry: '2026-01-31' }
+  ];
+
+  tableItems = [
+    {
+      name: 'Extraction Kit List',
+      supplier: 'Green Valley Farm',
+      stock: 80,
+      expiration: '2024-12-01',
+      dateReceived: 'Nov 22, 2024',
+      quantity: 70,
+      statusTone: 'good'
+    },
+    {
+      name: 'Viral Purification Kit',
+      supplier: 'Green Valley Farm',
+      stock: 60,
+      expiration: '2024-12-01',
+      dateReceived: 'Nov 22, 2024',
+      quantity: 45,
+      statusTone: 'warning'
+    },
+    {
+      name: 'Swab Collection Kits',
+      supplier: 'Green Valley Farm',
+      stock: 65,
+      expiration: '2024-12-01',
+      dateReceived: 'Nov 22, 2024',
+      quantity: 55,
+      statusTone: 'warning'
+    },
+    {
+      name: 'Sample Transport Media',
+      supplier: 'Green Valley Farm',
+      stock: 65,
+      expiration: '2024-12-01',
+      dateReceived: 'Nov 22, 2024',
+      quantity: 35,
+      statusTone: 'critical'
+    }
+  ];
+
+  newItem = {
+    name: '',
+    code: '',
+    category: '',
+    stockMin: '',
+    stockMax: '',
+    lastRestocked: '',
+    expiryDate: '',
+    notes: ''
+  };
+
+  newCategory = {
+    name: '',
+    categoryId: '',
+    status: '',
+    stockMin: '',
+    stockMax: '',
+    lastProduced: '',
+    lastExpired: '',
+    quantity: '',
+    notes: ''
+  };
+
+  get filteredItems() {
+    const term = this.searchTerm.trim().toLowerCase();
+    return this.inventoryItems.filter(item => {
+      const matchesTerm = !term || item.name.toLowerCase().includes(term) || item.code.toLowerCase().includes(term);
+      const matchesCategory = this.selectedCategory === 'All Category' || item.category === this.selectedCategory;
+      return matchesTerm && matchesCategory;
+    });
+  }
+
+  openAddItemModal() {
+    this.showAddItemModal = true;
+  }
+
+  closeAddItemModal() {
+    this.showAddItemModal = false;
+  }
+
+  openAddCategoryModal() {
+    this.showAddCategoryModal = true;
+  }
+
+  closeAddCategoryModal() {
+    this.showAddCategoryModal = false;
+  }
+
+  submitNewItem() {
+    this.showAddItemModal = false;
+  }
+
+  submitNewCategory() {
+    this.showAddCategoryModal = false;
+  }
 }
 

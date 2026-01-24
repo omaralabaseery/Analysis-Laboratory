@@ -14,6 +14,15 @@ import { Subscription } from 'rxjs';
 export class DashboardShellComponent implements OnInit, OnDestroy {
   currentLanguage: 'en' | 'ar' = 'en';
   private translationSub?: Subscription;
+  private readonly hideHeaderPaths = [
+    'account-management',
+    'reports',
+    'inventory',
+    'clinic-management',
+    'lab-management',
+    'tracing',
+    'settings'
+  ];
 
   constructor(
     private router: Router,
@@ -29,6 +38,11 @@ export class DashboardShellComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.translationSub?.unsubscribe();
+  }
+
+  get showHeader(): boolean {
+    const url = this.router.url;
+    return !this.hideHeaderPaths.some(path => url.includes(`/${path}`));
   }
 }
 

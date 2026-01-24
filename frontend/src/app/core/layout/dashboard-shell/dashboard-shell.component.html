@@ -1,5 +1,5 @@
 <div class="dashboard-shell" [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
-  <app-header [showText]="true" [showLogout]="true"></app-header>
+<app-header *ngIf="showHeader" [showText]="true" [showLogout]="true"></app-header>
   <main class="main-content">
     <router-outlet />
   </main>
