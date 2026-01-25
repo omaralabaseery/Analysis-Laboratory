@@ -1,12 +1,12 @@
 from django.contrib import admin
-from apps.inventory.models import Category, InventoryItem, ItemDetail
+from apps.inventory.models import Category, InventoryItem, CategoryItem, InventoryItemDetail
 
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category_id', 'status', 'quantity', 'created_at']
-    list_filter = ['status', 'created_at']
-    search_fields = ['name', 'category_id']
+    list_display = ['name', 'description', 'created_at']
+    list_filter = ['created_at']
+    search_fields = ['name', 'description']
     readonly_fields = ['created_at', 'updated_at']
 
 
@@ -18,9 +18,17 @@ class InventoryItemAdmin(admin.ModelAdmin):
     readonly_fields = ['created_at', 'updated_at']
 
 
-@admin.register(ItemDetail)
-class ItemDetailAdmin(admin.ModelAdmin):
-    list_display = ['name', 'inventory_item', 'supplier', 'stock', 'expiration', 'status_tone']
-    list_filter = ['inventory_item', 'status_tone', 'supplier', 'expiration']
-    search_fields = ['name', 'supplier', 'inventory_item__name']
+@admin.register(CategoryItem)
+class CategoryItemAdmin(admin.ModelAdmin):
+    list_display = ['name', 'inventory_item', 'code', 'accent', 'stock', 'expiry', 'created_at']
+    list_filter = ['accent', 'inventory_item', 'created_at']
+    search_fields = ['name', 'code', 'inventory_item__name']
+    readonly_fields = ['created_at', 'updated_at']
+
+
+@admin.register(InventoryItemDetail)
+class InventoryItemDetailAdmin(admin.ModelAdmin):
+    list_display = ['name', 'category_item', 'supplier', 'stock', 'expiration', 'status_tone']
+    list_filter = ['category_item', 'status_tone', 'supplier', 'expiration']
+    search_fields = ['name', 'supplier', 'category_item__name']
     readonly_fields = ['created_at', 'updated_at']

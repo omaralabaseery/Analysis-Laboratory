@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from apps.inventory.models import Category, InventoryItem, ItemDetail
+from apps.inventory.models import Category, InventoryItem, CategoryItem, InventoryItemDetail
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -12,12 +12,21 @@ class CategorySerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at', 'updated_at']
 
 
-class ItemDetailSerializer(serializers.ModelSerializer):
-    """Serializer for ItemDetail model"""
+class CategoryItemSerializer(serializers.ModelSerializer):
+    """Serializer for CategoryItem model"""
     
     class Meta:
-        model = ItemDetail
-        fields = ['id', 'inventory_item', 'name', 'supplier', 'stock', 'expiration', 
+        model = CategoryItem
+        fields = ['id', 'name', 'category', 'status', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'created_at', 'updated_at']
+
+
+class InventoryItemDetailSerializer(serializers.ModelSerializer):
+    """Serializer for InventoryItemDetail model"""
+    
+    class Meta:
+        model = InventoryItemDetail
+        fields = ['id', 'category_item', 'name', 'supplier', 'stock', 'expiration', 
                   'date_received', 'quantity', 'status_tone', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
 
@@ -28,11 +37,10 @@ class InventoryItemSerializer(serializers.ModelSerializer):
     category_id = serializers.PrimaryKeyRelatedField(
         queryset=Category.objects.all(), source='category', write_only=True, required=False
     )
-    details = ItemDetailSerializer(many=True, read_only=True)
 
     class Meta:
         model = InventoryItem
         fields = ['id', 'name', 'code', 'category', 'category_id', 'status', 'stock_percent', 
                   'min_stock', 'max_stock', 'supplier', 'last_restocked', 'expiry_date', 
-                  'notes', 'details', 'created_at', 'updated_at']
+                  'notes', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']

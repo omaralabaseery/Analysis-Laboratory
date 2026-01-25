@@ -139,4 +139,8 @@ export class AccountManagementComponent {
         return '';
     }
   }
+
+  handleBack() {
+    this.router.navigate(['/dashboard']);
+  }
 }

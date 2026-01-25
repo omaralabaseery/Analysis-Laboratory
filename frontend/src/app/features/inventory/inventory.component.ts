@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-inventory',
@@ -281,6 +282,90 @@ export class InventoryComponent {
 
   submitNewCategory() {
     this.showAddCategoryModal = false;
+  }
+
+  getStockDisplay(item: typeof this.inventoryItems[number]): string {
+    const current = Math.round((item.stockPercent / 100) * item.max);
+    const unit = item.name.includes('Kits') ? 'boxes' : 
+                 item.name.includes('Tubes') ? 'pieces' : 
+                 item.name.includes('Strips') ? 'packs' : 
+                 item.name.includes('Gloves') ? 'pairs' : 'units';
+    return `${current}/${item.max} ${unit}`;
+  }
+
+  currentPage = 1;
+  itemsPerPage = 5;
+  totalItems = 5;
+  Math = Math; // Expose Math to template
+
+  onSearch() {
+    console.log('Search inventory:', this.searchTerm);
+    // Search logic is handled by filteredItems getter
+  }
+
+  onFilterChange() {
+    console.log('Filter inventory by:', this.selectedCategory);
+    // Filter logic is handled by filteredItems getter
+  }
+
+  constructor(private router: Router) {}
+
+  handleBack() {
+    this.router.navigate(['/dashboard']);
+  }
+
+  onExport() {
+    console.log('Export inventory');
+  }
+
+  onView(item: typeof this.inventoryItems[number]) {
+    console.log('View item:', item);
+  }
+
+  onEdit(item: typeof this.inventoryItems[number]) {
+    console.log('Edit item:', item);
+  }
+
+  onDelete(item: typeof this.inventoryItems[number]) {
+    console.log('Delete item:', item);
+  }
+
+  goToPage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
+  }
+
+  get totalPages(): number {
+    return Math.ceil(this.totalItems / this.itemsPerPage);
+  }
+
+  getStatusBadgeClass(status: string): string {
+    switch (status.toLowerCase()) {
+      case 'low':
+        return 'status-low';
+      case 'good':
+        return 'status-good';
+      case 'critical':
+        return 'status-critical';
+      default:
+        return '';
+    }
+  }
+
+  getCardIconBg(accent: string): string {
+    switch (accent) {
+      case 'blue':
+        return '#E8F1FF';
+      case 'orange':
+        return '#FFF1E6';
+      case 'purple':
+        return '#F2E9FF';
+      case 'red':
+        return '#FFE9EA';
+      default:
+        return '#E8F1FF';
+    }
   }
 }
 

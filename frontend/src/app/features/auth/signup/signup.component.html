@@ -16,6 +16,10 @@
         </div>
         
         <form (ngSubmit)="onSubmit()" #signupForm="ngForm" class="signup-form">
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
           <div class="form-group">
             <label for="name" class="input-label">{{ translations.signup.fullName }}</label>
             <input
@@ -24,6 +28,7 @@
               name="name"
               [(ngModel)]="name"
               required
+              [disabled]="isLoading"
               class="form-input"
             />
           </div>
@@ -36,6 +41,7 @@
               name="email"
               [(ngModel)]="email"
               required
+              [disabled]="isLoading"
               class="form-input"
             />
           </div>
@@ -47,7 +53,7 @@
               id="phone"
               name="phone"
               [(ngModel)]="phone"
-              required
+              [disabled]="isLoading"
               class="form-input"
             />
           </div>
@@ -60,6 +66,7 @@
               name="password"
               [(ngModel)]="password"
               required
+              [disabled]="isLoading"
               class="form-input"
             />
           </div>
@@ -72,13 +79,15 @@
               name="confirmPassword"
               [(ngModel)]="confirmPassword"
               required
+              [disabled]="isLoading"
               class="form-input"
             />
           </div>
           
           <div class="button-wrapper">
-            <button type="submit" [disabled]="!signupForm.valid || password !== confirmPassword" class="sign-up-button">
-              {{ translations.signup.signUp }}
+            <button type="submit" [disabled]="!signupForm.valid || password !== confirmPassword || isLoading" class="sign-up-button">
+              <span *ngIf="!isLoading">{{ translations.signup.signUp }}</span>
+              <span *ngIf="isLoading">Loading...</span>
             </button>
           </div>
         </form>

@@ -1,25 +1,30 @@
 from rest_framework import serializers
-from apps.lab.models import Sample, Test
+from apps.lab.models import Sample, TestResult
 
 
-class TestSerializer(serializers.ModelSerializer):
-    """Serializer for Test model"""
+class TestResultSerializer(serializers.ModelSerializer):
+    """Serializer for TestResult model"""
+    sample = serializers.StringRelatedField(read_only=True)
     
     class Meta:
-        model = Test
-        fields = ['id', 'name', 'description', 'price', 'created_at', 'updated_at']
+        model = TestResult
+        fields = ['id', 'sample', 'result', 'notes', 'recommendations', 
+                  'reviewed_by', 'reviewed_at', 'date_completed', 
+                  'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
 
 
 class SampleSerializer(serializers.ModelSerializer):
     """Serializer for Sample model"""
+    from apps.common.models import Farm, Veterinarian
+    
     farm = serializers.StringRelatedField(read_only=True)
     farm_id = serializers.PrimaryKeyRelatedField(
-        queryset=None, source='farm', write_only=True, required=False, allow_null=True
+        queryset=Farm.objects.all(), source='farm', write_only=True, required=False, allow_null=True
     )
     technician = serializers.StringRelatedField(read_only=True)
     technician_id = serializers.PrimaryKeyRelatedField(
-        queryset=None, source='technician', write_only=True, required=False, allow_null=True
+        queryset=Veterinarian.objects.all(), source='technician', write_only=True, required=False, allow_null=True
     )
 
     class Meta:
@@ -28,10 +33,3 @@ class SampleSerializer(serializers.ModelSerializer):
                   'priority', 'status', 'technician', 'technician_id', 'date_received', 
                   'notes', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        from apps.common.models import Farm, Veterinarian
-        if self.context.get('request'):
-            self.fields['farm_id'].queryset = Farm.objects.all()
-            self.fields['technician_id'].queryset = Veterinarian.objects.all()

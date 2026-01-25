@@ -16,6 +16,7 @@ export class DashboardShellComponent implements OnInit, OnDestroy {
   private translationSub?: Subscription;
   private readonly hideHeaderPaths = [
     'account-management',
+    'accounting',
     'reports',
     'inventory',
     'clinic-management',

@@ -326,5 +326,15 @@ export class ClinicManagementComponent {
         return '';
     }
   }
+
+  incrementQuantity() {
+    const currentValue = parseInt(this.newRequest.quantity as string) || 0;
+    this.newRequest.quantity = (currentValue + 1).toString();
+  }
+
+  decrementQuantity() {
+    const currentValue = parseInt(this.newRequest.quantity as string) || 0;
+    this.newRequest.quantity = Math.max(0, currentValue - 1).toString();
+  }
 }
 

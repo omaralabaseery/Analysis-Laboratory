@@ -1,8 +1,8 @@
 from rest_framework import viewsets, filters
 from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
-from apps.lab.models import Sample, Test
-from apps.lab.serializers import SampleSerializer, TestSerializer
+from apps.lab.models import Sample, TestResult
+from apps.lab.serializers import SampleSerializer, TestResultSerializer
 
 
 class SampleViewSet(viewsets.ModelViewSet):
@@ -19,14 +19,15 @@ class SampleViewSet(viewsets.ModelViewSet):
     ordering = ['-date_received']
 
 
-class TestViewSet(viewsets.ModelViewSet):
+class TestResultViewSet(viewsets.ModelViewSet):
     """
-    ViewSet for managing tests
+    ViewSet for managing test results
     """
-    queryset = Test.objects.all()
-    serializer_class = TestSerializer
+    queryset = TestResult.objects.select_related('sample', 'reviewed_by').all()
+    serializer_class = TestResultSerializer
     permission_classes = [IsAuthenticated]
-    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
-    search_fields = ['name', 'description']
-    ordering_fields = ['name', 'price', 'created_at']
-    ordering = ['name']
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+    filterset_fields = ['result', 'reviewed_by', 'date_completed']
+    search_fields = ['sample__id', 'notes', 'recommendations']
+    ordering_fields = ['reviewed_at', 'date_completed', 'created_at']
+    ordering = ['-reviewed_at']

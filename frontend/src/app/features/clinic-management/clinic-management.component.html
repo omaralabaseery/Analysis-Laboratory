@@ -522,8 +522,8 @@
             <div class="number-input-wrapper">
               <input type="number" [(ngModel)]="newRequest.quantity" placeholder="Enter Quantity" />
               <div class="number-controls">
-                <button type="button" class="number-btn" (click)="newRequest.quantity = (parseInt(newRequest.quantity) || 0) + 1">▲</button>
-                <button type="button" class="number-btn" (click)="newRequest.quantity = Math.max(0, (parseInt(newRequest.quantity) || 0) - 1)">▼</button>
+                <button type="button" class="number-btn" (click)="incrementQuantity()">▲</button>
+                <button type="button" class="number-btn" (click)="decrementQuantity()">▼</button>
               </div>
             </div>
           </div>

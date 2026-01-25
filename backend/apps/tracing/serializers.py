@@ -5,13 +5,16 @@ from apps.lab.serializers import SampleSerializer
 
 class TracingItemSerializer(serializers.ModelSerializer):
     """Serializer for TracingItem model"""
+    from apps.lab.models import Sample
+    from apps.common.models import Farm
+    
     sample = SampleSerializer(read_only=True)
     sample_id = serializers.PrimaryKeyRelatedField(
-        queryset=None, source='sample', write_only=True, required=False
+        queryset=Sample.objects.all(), source='sample', write_only=True, required=False
     )
     farm = serializers.StringRelatedField(read_only=True)
     farm_id = serializers.PrimaryKeyRelatedField(
-        queryset=None, source='farm', write_only=True, required=False
+        queryset=Farm.objects.all(), source='farm', write_only=True, required=False
     )
 
     class Meta:
@@ -20,11 +23,3 @@ class TracingItemSerializer(serializers.ModelSerializer):
                   'estimated_completion', 'progress', 'progress_label', 'workflow_steps', 
                   'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        from apps.lab.models import Sample
-        from apps.common.models import Farm
-        if self.context.get('request'):
-            self.fields['sample_id'].queryset = Sample.objects.all()
-            self.fields['farm_id'].queryset = Farm.objects.all()

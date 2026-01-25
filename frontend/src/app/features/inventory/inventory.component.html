@@ -2,15 +2,11 @@
   <!-- Header Section -->
   <div class="header-section">
     <div class="header-content">
-      <button
-        class="back-button"
-        *ngIf="viewMode !== 'list'"
-        (click)="viewMode === 'table' ? backToCategory() : backToList()"
-      >
+      <button class="back-button" (click)="handleBack()">
         <img src="assets/images/arrow-circle-left.svg" alt="Back" />
       </button>
       <div class="title-container">
-        <h1>{{ title }}</h1>
+        <h1>Inventory</h1>
       </div>
       <div class="header-icons">
         <button class="icon-button">
@@ -31,335 +27,162 @@
 
   <!-- Main Content Card -->
   <div class="main-content-card">
-    <ng-container *ngIf="viewMode === 'list'">
     <!-- Summary Cards -->
     <div class="summary-cards">
-      <div class="summary-card" *ngFor="let card of summaryCards" [ngClass]="card.accent">
-        <div class="card-icon">
-          <span class="icon-box" [ngClass]="card.accent">
-            <img *ngIf="card.icon === 'cube'" src="assets/images/totalsimple.svg" alt="Total" />
-            <img *ngIf="card.icon === 'chart'" src="assets/images/pandingsimple.svg" alt="Low Stock" />
-            <img *ngIf="card.icon === 'cart'" src="assets/images/inprogress.svg" alt="Pending" />
-            <img *ngIf="card.icon === 'alert'" src="assets/images/cancelled.svg" alt="Critical" />
-          </span>
-          <span class="card-change" [ngClass]="card.change.startsWith('-') ? 'down' : 'up'">
-            {{ card.change }}
-          </span>
+      <div *ngFor="let card of summaryCards" class="summary-card">
+        <div class="card-icon" [style.background-color]="getCardIconBg(card.accent)">
+          <img *ngIf="card.icon === 'cube'" src="assets/images/totalsimple.svg" alt="Total" />
+          <img *ngIf="card.icon === 'chart'" src="assets/images/pandingsimple.svg" alt="Low Stock" />
+          <img *ngIf="card.icon === 'cart'" src="assets/images/inprogress.svg" alt="Pending" />
+          <img *ngIf="card.icon === 'alert'" src="assets/images/cancelled.svg" alt="Critical" />
         </div>
-        <div class="card-info">
-          <div class="card-label">{{ card.label }}</div>
-          <div class="card-value">{{ card.value }}</div>
+        <div class="card-content">
+          <p class="card-label">{{ card.label }}</p>
+          <p class="card-value">{{ card.value }}</p>
+        </div>
+        <div class="card-change" [class.change-green]="!card.change.startsWith('-')" [class.change-red]="card.change.startsWith('-')">
+          {{ card.change }}
         </div>
       </div>
     </div>
 
-    <!-- Search and Filter -->
+    <!-- Search and Filter Bar -->
     <div class="search-filter-bar">
       <div class="search-container">
-        <input type="text" placeholder="Search item..." [(ngModel)]="searchTerm" />
+        <svg class="search-icon" width="45" height="45" viewBox="0 0 45 45" fill="none">
+          <circle cx="20" cy="20" r="15" stroke="#4d4d4d" stroke-width="2"/>
+          <path d="M30 30L38 38" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search item ...." 
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+        />
       </div>
-      <div class="filter-container">
-        <select [(ngModel)]="selectedCategory">
-          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
-        </select>
-      </div>
-      <button class="primary-button" (click)="openAddItemModal()">Add Item</button>
+      <button class="filter-button" (click)="onFilterChange()">
+        <svg class="filter-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M4 8H28M8 16H24M12 24H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>{{ selectedCategory }}</span>
+        <svg class="chevron-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 12L16 20L24 12" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
 
-    <!-- Inventory Cards -->
-    <div class="inventory-list">
-      <div class="inventory-card" *ngFor="let item of filteredItems" (click)="openCategoryView(item)">
-        <div class="card-header">
-          <div class="card-title">
-            <h3>{{ item.name }}</h3>
-            <span class="status-pill" [ngClass]="item.statusTone">{{ item.status }}</span>
+    <!-- Inventory List Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <div class="table-header-content">
+          <div class="header-title">
+            <h2>Inventory List</h2>
           </div>
-          <div class="card-actions">
-            <button class="link-button">Order</button>
-            <button class="link-button">Edit</button>
-          </div>
-        </div>
-        <div class="card-meta">
-          <span class="meta-code">{{ item.code }}</span>
-          <span class="meta-category">{{ item.category }}</span>
-        </div>
-        <div class="stock-section">
-          <div class="stock-title">Stock Level</div>
-          <div class="stock-bar">
-            <div class="stock-fill" [style.width.%]="item.stockPercent"></div>
-          </div>
-          <div class="stock-scale">
-            <span>Min {{ item.min }}</span>
-            <span>Max {{ item.max }}</span>
-          </div>
-        </div>
-        <div class="card-details">
-          <div class="detail">
-            <span class="detail-label">Supplier</span>
-            <span class="detail-value">{{ item.supplier }}</span>
-          </div>
-          <div class="detail">
-            <span class="detail-label">Last Restocked</span>
-            <span class="detail-value">{{ item.lastRestocked }}</span>
-          </div>
-          <div class="detail">
-            <span class="detail-label">Expiry Date</span>
-            <span class="detail-value">{{ item.expiryDate }}</span>
+          <div class="action-buttons">
+            <button class="btn-export" (click)="onExport()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4M12 16L8 12M12 16L16 12M4 20H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Export</span>
+            </button>
+            <button class="btn-add-item" (click)="openAddItemModal()">
+              <svg width="19" height="20" viewBox="0 0 19 20" fill="none">
+                <path d="M9.5 4V16M3.5 10H15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Add Item</span>
+            </button>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="add-button" (click)="openAddItemModal()">+</div>
-
-    </ng-container>
-
-    <ng-container *ngIf="viewMode === 'category' && selectedInventory as item">
-      <div class="item-details-card">
-        <div class="details-header">
-          <div>
-            <h2>{{ item.name }}</h2>
-            <span class="details-code">{{ item.code }}</span>
-          </div>
-        </div>
-
-        <div class="details-actions">
-          <span class="status-pill" [ngClass]="item.statusTone">{{ item.status }}</span>
-          <button class="link-button">Order</button>
-          <button class="link-button">Edit</button>
-        </div>
-
-        <div class="details-meta">
-          <div class="detail-block">
-            <span class="detail-label">Category</span>
-            <span class="detail-value">{{ item.category }}</span>
-          </div>
-          <div class="detail-block">
-            <span class="detail-label">Supplier</span>
-            <span class="detail-value">{{ item.supplier }}</span>
-          </div>
-          <div class="detail-block">
-            <span class="detail-label">Last Restocked</span>
-            <span class="detail-value">{{ item.lastRestocked }}</span>
-          </div>
-          <div class="detail-block">
-            <span class="detail-label">Expiry Date</span>
-            <span class="detail-value">{{ item.expiryDate }}</span>
-          </div>
-        </div>
-
-        <div class="details-stock">
-          <div class="stock-title">Stock Level</div>
-          <div class="stock-bar">
-            <div class="stock-fill" [style.width.%]="item.stockPercent"></div>
-          </div>
-          <div class="stock-scale">
-            <span>Min {{ item.min }}</span>
-            <span>Max {{ item.max }}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="category-details">
-        <div class="section-header">
-          <div>
-            <h3>{{ item.name }}</h3>
-            <span class="section-subtitle">{{ item.code }}</span>
-          </div>
-          <button class="ghost-button" (click)="openAddCategoryModal()">+</button>
-        </div>
-        <div class="category-cards">
-          <div
-            class="category-card"
-            *ngFor="let card of selectedCategoryItems"
-            [ngClass]="card.accent"
-            (click)="openTableView(card)"
-          >
-            <div class="category-icon" [ngClass]="card.accent">
-              <img src="assets/images/totalsimple.svg" alt="Item" />
-            </div>
-            <div class="category-info">
-              <h4>{{ card.name }}</h4>
-              <div class="category-meta">
-                <span>Last Restocked</span>
-                <span>Expiry Date</span>
-              </div>
-              <div class="category-values">
-                <span>{{ card.stock }}</span>
-                <span>{{ card.expiry }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </ng-container>
-
-    <ng-container *ngIf="viewMode === 'table' && selectedCategoryItem as categoryItem">
-      <div class="table-section">
-        <div class="table-header">
-          <div>
-            <h3>{{ categoryItem.name }} List</h3>
-            <span class="section-subtitle">{{ selectedInventory?.code }}</span>
-          </div>
-          <div class="table-header-actions">
-            <button class="ghost-button" (click)="backToCategory()">Back</button>
-            <button class="primary-button small">Add Item</button>
-          </div>
-        </div>
-        <div class="table-search">
-          <div class="search-container">
-            <input type="text" placeholder="Search item..." />
-          </div>
-          <div class="filter-container">
-            <select>
-              <option>All</option>
-              <option>Good</option>
-              <option>Warning</option>
-              <option>Critical</option>
-            </select>
-          </div>
-        </div>
+      <div class="table-wrapper">
         <table class="inventory-table">
           <thead>
             <tr>
-              <th>Item</th>
-              <th>Company Name</th>
-              <th>Stock</th>
-              <th>Expiration Number</th>
-              <th>Date Received</th>
-              <th>Quantity</th>
+              <th>Item ID</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Stock Level</th>
               <th>Status</th>
-              <th>Export</th>
+              <th>Supplier</th>
+              <th>Last Restocked</th>
+              <th>Expiry Date</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let row of selectedTableItems">
-              <td>{{ row.name }}</td>
-              <td>{{ row.supplier }}</td>
-              <td>{{ row.stock }} pcs</td>
-              <td>{{ row.expiration }}</td>
-              <td>{{ row.dateReceived }}</td>
-              <td>{{ row.quantity }}%</td>
+            <tr *ngFor="let item of filteredItems">
+              <td class="item-id">{{ item.code }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
               <td>
-                <span class="status-bar" [ngClass]="row.statusTone"></span>
+                <div class="stock-display">
+                  <span>{{ getStockDisplay(item) }}</span>
+                  <div class="stock-bar-mini">
+                    <div class="stock-fill-mini" [style.width.%]="item.stockPercent" [ngClass]="item.statusTone"></div>
+                  </div>
+                </div>
               </td>
               <td>
-                <button class="icon-action">Export</button>
+                <div class="status-badge" [ngClass]="getStatusBadgeClass(item.status)">
+                  <span>{{ item.status }}</span>
+                </div>
+              </td>
+              <td>{{ item.supplier }}</td>
+              <td>
+                <div class="date-cell">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                    <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span>{{ item.lastRestocked }}</span>
+                </div>
               </td>
               <td>
-                <button class="icon-action">Edit</button>
-                <button class="icon-action">Delete</button>
+                <div class="date-cell">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                    <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span>{{ item.expiryDate }}</span>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons-cell">
+                  <button class="action-btn" (click)="onView(item); $event.stopPropagation()" title="View">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#4d4d4d" stroke-width="2"/>
+                      <circle cx="12" cy="12" r="3" stroke="#4d4d4d" stroke-width="2"/>
+                    </svg>
+                  </button>
+                  <button class="action-btn" (click)="onEdit(item); $event.stopPropagation()" title="Edit">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M18.5 2.5C18.8978 2.10218 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10218 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10218 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                  <button class="action-btn" (click)="onDelete(item); $event.stopPropagation()" title="Delete">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-    </ng-container>
-  </div>
 
-  <!-- Add Item Modal -->
-  <div class="modal-overlay" *ngIf="showAddItemModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Add Item</h3>
-        <button class="close-button" (click)="closeAddItemModal()">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-row">
-          <label>Item Name</label>
-          <input type="text" [(ngModel)]="newItem.name" />
+      <!-- Pagination -->
+      <div class="pagination">
+        <p class="pagination-info">Showing {{ (currentPage - 1) * itemsPerPage + 1 }}-{{ Math.min(currentPage * itemsPerPage, totalItems) }} of {{ totalItems }} items</p>
+        <div class="pagination-controls">
+          <button class="pagination-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">Previous</button>
+          <button class="pagination-btn" [class.active]="currentPage === 1" (click)="goToPage(1)">1</button>
+          <button class="pagination-btn" [class.active]="currentPage === 2" (click)="goToPage(2)">2</button>
+          <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">Next</button>
         </div>
-        <div class="modal-row">
-          <label>Product Name</label>
-          <input type="text" [(ngModel)]="newItem.code" />
-        </div>
-        <div class="modal-row">
-          <label>Status</label>
-          <input type="text" [(ngModel)]="newItem.category" />
-        </div>
-        <div class="modal-grid">
-          <div class="modal-row">
-            <label>Stock Min</label>
-            <input type="text" [(ngModel)]="newItem.stockMin" />
-          </div>
-          <div class="modal-row">
-            <label>Stock Max</label>
-            <input type="text" [(ngModel)]="newItem.stockMax" />
-          </div>
-          <div class="modal-row">
-            <label>Date</label>
-            <input type="date" [(ngModel)]="newItem.lastRestocked" />
-          </div>
-          <div class="modal-row">
-            <label>Quantity</label>
-            <input type="text" [(ngModel)]="newItem.expiryDate" />
-          </div>
-        </div>
-        <div class="modal-row">
-          <label>Notes</label>
-          <input type="text" [(ngModel)]="newItem.notes" />
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="ghost-button" (click)="closeAddItemModal()">Cancel</button>
-        <button class="primary-button" (click)="submitNewItem()">Add</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add Category Modal -->
-  <div class="modal-overlay" *ngIf="showAddCategoryModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Add Category</h3>
-        <button class="close-button" (click)="closeAddCategoryModal()">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-grid">
-          <div class="modal-row">
-            <label>Category Name</label>
-            <input type="text" [(ngModel)]="newCategory.name" />
-          </div>
-          <div class="modal-row">
-            <label>Category ID</label>
-            <input type="text" [(ngModel)]="newCategory.categoryId" />
-          </div>
-          <div class="modal-row">
-            <label>Status</label>
-            <input type="text" [(ngModel)]="newCategory.status" />
-          </div>
-          <div class="modal-row">
-            <label>Stock Min</label>
-            <input type="text" [(ngModel)]="newCategory.stockMin" />
-          </div>
-          <div class="modal-row">
-            <label>Stock Max</label>
-            <input type="text" [(ngModel)]="newCategory.stockMax" />
-          </div>
-          <div class="modal-row">
-            <label>Last Produced Date</label>
-            <input type="date" [(ngModel)]="newCategory.lastProduced" />
-          </div>
-          <div class="modal-row">
-            <label>Last Expired Date</label>
-            <input type="date" [(ngModel)]="newCategory.lastExpired" />
-          </div>
-          <div class="modal-row">
-            <label>Quantity of Stock</label>
-            <input type="text" [(ngModel)]="newCategory.quantity" />
-          </div>
-        </div>
-        <div class="modal-row">
-          <label>Note</label>
-          <input type="text" [(ngModel)]="newCategory.notes" />
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="ghost-button" (click)="closeAddCategoryModal()">Cancel</button>
-        <button class="primary-button" (click)="submitNewCategory()">Add</button>
       </div>
     </div>
   </div>
 </div>
-
