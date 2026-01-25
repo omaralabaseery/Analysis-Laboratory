@@ -298,6 +298,61 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     }
   }
 
+  .item-details-card {
+    border-radius: 16px;
+    border: 0.5px solid #d0d0d0;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 18px;
+
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      h2 {
+        margin: 0;
+        font-size: 20px;
+        color: $color-text;
+      }
+
+      .details-code {
+        font-size: 12px;
+        color: #8b8b8b;
+      }
+    }
+
+    .details-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .details-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+
+      .detail-block {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    .details-stock {
+      .stock-title {
+        font-size: 12px;
+        color: $color-text;
+        margin-bottom: 6px;
+      }
+    }
+  }
+
   .ghost-button {
     background: #fff;
     border: 0.5px solid #d0d0d0;
@@ -314,6 +369,7 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
   }
 
   .inventory-card {
+    cursor: pointer;
     border-radius: 16px;
     border: 0.5px solid #d0d0d0;
     background: #fff;
@@ -524,6 +580,21 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     .orange .category-icon {
       background: #fff3e5;
     }
+  }
+
+  .category-details {
+    background: #fff;
+    border: 0.5px solid #d0d0d0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .table-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
   }
 
   .table-section {

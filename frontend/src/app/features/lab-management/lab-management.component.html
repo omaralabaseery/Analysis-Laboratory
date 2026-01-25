@@ -2,7 +2,7 @@
   <!-- Header Section -->
   <div class="header-section">
     <div class="header-content">
-      <button class="back-button" (click)="goBack()">
+      <button class="back-button" (click)="handleBack()">
         <img src="assets/images/arrow-circle-left.svg" alt="Back" />
       </button>
       <div class="title-container">
@@ -27,6 +27,53 @@
 
   <!-- Main Content Card -->
   <div class="main-content-card">
+    <ng-container *ngIf="viewMode === 'details' && selectedSample as sample">
+      <div class="sample-details-card">
+        <div class="details-header">
+          <div>
+            <h2>Sample Details</h2>
+            <span class="details-subtitle">{{ sample.id }}</span>
+          </div>
+          <div class="details-actions">
+            <span class="status-badge" [ngClass]="getPriorityBadgeClass(sample.priority)">{{ sample.priority }}</span>
+            <span class="status-badge" [ngClass]="getStatusBadgeClass(sample.status)">
+              <span class="status-dot"></span>
+              {{ sample.status }}
+            </span>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Farm Name</span>
+            <span class="detail-value">{{ sample.farmName }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Sample Type</span>
+            <span class="detail-value">{{ sample.sampleType }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Test Type</span>
+            <span class="detail-value">{{ sample.testType }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Technician</span>
+            <span class="detail-value">{{ sample.technician }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date Received</span>
+            <span class="detail-value">{{ sample.dateReceived }}</span>
+          </div>
+        </div>
+
+        <div class="details-footer">
+          <button class="btn-export" (click)="onExport()">Export</button>
+          <button class="btn-add-appointment" (click)="onEdit(sample)">Edit Sample</button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="viewMode === 'list'">
     <!-- Summary Cards -->
     <div class="summary-cards">
     <div *ngFor="let card of summaryCards" class="summary-card">
@@ -111,7 +158,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let sample of samples">
+          <tr *ngFor="let sample of samples" (click)="openSampleDetails(sample)">
             <td class="appointment-id">{{ sample.id }}</td>
             <td>{{ sample.farmName }}</td>
             <td>{{ sample.sampleType }}</td>
@@ -139,19 +186,19 @@
             </td>
             <td>
               <div class="action-buttons-cell">
-                <button class="action-btn" (click)="onView(sample)" title="View">
+                <button class="action-btn" (click)="onView(sample); $event.stopPropagation()" title="View">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#4d4d4d" stroke-width="2"/>
                     <circle cx="12" cy="12" r="3" stroke="#4d4d4d" stroke-width="2"/>
                   </svg>
                 </button>
-                <button class="action-btn" (click)="onEdit(sample)" title="Edit">
+                <button class="action-btn" (click)="onEdit(sample); $event.stopPropagation()" title="Edit">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M18.5 2.5C18.8978 2.10218 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10218 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10218 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </button>
-                <button class="action-btn" (click)="onDelete(sample)" title="Delete">
+                <button class="action-btn" (click)="onDelete(sample); $event.stopPropagation()" title="Delete">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -174,5 +221,104 @@
       </div>
     </div>
   </div>
+  </ng-container>
+  </div>
+
+  <!-- Add Sample Modal -->
+  <div class="modal-overlay" *ngIf="showAddSampleModal" (click)="closeAddSampleModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Add Sample</h2>
+        <button class="close-button" (click)="closeAddSampleModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Farm Name</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="newSample.farmName">
+                <option value="">Select Farm Name</option>
+                <option *ngFor="let farm of farmNames" [value]="farm">{{ farm }}</option>
+              </select>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Sample Type</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="newSample.sampleType">
+                <option value="">Select Sample Type</option>
+                <option *ngFor="let type of sampleTypes" [value]="type">{{ type }}</option>
+              </select>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Test Type</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="newSample.testType">
+                <option value="">Select Test Type</option>
+                <option *ngFor="let test of testTypes" [value]="test">{{ test }}</option>
+              </select>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="newSample.priority">
+                <option value="">Select Priority</option>
+                <option *ngFor="let priority of priorities" [value]="priority">{{ priority }}</option>
+              </select>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date Received</label>
+            <div class="date-input-wrapper">
+              <input type="date" [(ngModel)]="newSample.dateReceived" placeholder="YYYY/MM/DD" />
+              <svg class="calendar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Technician</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="newSample.technician">
+                <option value="">Select Technician</option>
+                <option *ngFor="let tech of technicians" [value]="tech">{{ tech }}</option>
+              </select>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Note</label>
+            <textarea [(ngModel)]="newSample.note" rows="4" placeholder="Enter notes..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeAddSampleModal()">Cancel</button>
+        <button class="btn-add" (click)="submitAddSample()">Add</button>
+      </div>
+    </div>
   </div>
 </div>

@@ -2,11 +2,15 @@
   <!-- Header Section -->
   <div class="header-section">
     <div class="header-content">
-      <button class="back-button" (click)="goBack()">
+      <button class="back-button" (click)="handleBack()">
         <img src="assets/images/arrow-circle-left.svg" alt="Back" />
       </button>
       <div class="title-container">
-        <h1>Clinic Management</h1>
+        <h1 *ngIf="viewMode === 'list'">Clinic Management</h1>
+        <div *ngIf="viewMode === 'details' && selectedAppointment" class="details-title-container">
+          <h1>Appointment Details</h1>
+          <span class="details-subtitle">{{ selectedAppointment.id }}</span>
+        </div>
       </div>
       <div class="header-icons">
         <button class="icon-button">
@@ -27,6 +31,175 @@
 
   <!-- Main Content Card -->
   <div class="main-content-card">
+    <!-- Appointment Details View -->
+    <ng-container *ngIf="viewMode === 'details' && selectedAppointment as appointment">
+      <div class="appointment-details-layout">
+        <!-- Left Column -->
+        <div class="left-column">
+          <div class="appointment-info-card">
+            <div class="card-header">
+              <h2>Appointment Information</h2>
+              <div class="card-actions">
+                <button class="btn-reschedule">Reschedule</button>
+                <button class="btn-today">
+                  <span class="status-dot"></span>
+                  Today
+                </button>
+              </div>
+            </div>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <div class="icon-box blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                    <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="detail-value">{{ getAppointmentDetails(appointment.id).date }}</span>
+              </div>
+              <div class="detail-item">
+                <div class="icon-box purple">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="#4d4d4d" stroke-width="2"/>
+                    <path d="M12 6V12L16 14" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="detail-value">{{ getAppointmentDetails(appointment.id).time }}</span>
+              </div>
+              <div class="detail-item">
+                <div class="icon-box blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#4d4d4d" stroke-width="2"/>
+                    <circle cx="12" cy="7" r="4" stroke="#4d4d4d" stroke-width="2"/>
+                  </svg>
+                </div>
+                <span class="detail-value">{{ getAppointmentDetails(appointment.id).veterinarian }}</span>
+              </div>
+              <div class="detail-item">
+                <div class="icon-box blue">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 2V8H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="detail-value">{{ getAppointmentDetails(appointment.id).duration }}</span>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <div class="section-item">
+                <span class="section-label">Reason</span>
+                <span class="section-value">{{ getAppointmentDetails(appointment.id).reason }}</span>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <div class="section-item">
+                <span class="section-label">Notes</span>
+                <span class="section-value">{{ getAppointmentDetails(appointment.id).notes }}</span>
+              </div>
+            </div>
+
+            <div class="flock-information">
+              <span class="section-label">Flock Information</span>
+              <div class="flock-grid">
+                <div class="flock-item">
+                  <span class="flock-label">Flock Size</span>
+                  <span class="flock-value">{{ getAppointmentDetails(appointment.id).flockSize }}</span>
+                </div>
+                <div class="flock-item">
+                  <span class="flock-label">Flock Age</span>
+                  <span class="flock-value">{{ getAppointmentDetails(appointment.id).flockAge }}</span>
+                </div>
+                <div class="flock-item">
+                  <span class="flock-label">Previous Visit</span>
+                  <span class="flock-value">{{ getAppointmentDetails(appointment.id).previousVisit }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+          <div class="contact-info-card">
+            <h2>Contact Information</h2>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 22V12H15V22" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>{{ getAppointmentDetails(appointment.id).farmName }}</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="#4d4d4d" stroke-width="2"/>
+                  <circle cx="12" cy="10" r="3" stroke="#4d4d4d" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{{ getAppointmentDetails(appointment.id).farmAddress }}</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="#4d4d4d" stroke-width="2"/>
+                  <circle cx="12" cy="7" r="4" stroke="#4d4d4d" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{{ getAppointmentDetails(appointment.id).contactPerson }}</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z" stroke="#4d4d4d" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{{ getAppointmentDetails(appointment.id).phoneNumber }}</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#4d4d4d" stroke-width="2"/>
+                  <path d="L22 6L12 13L2 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span>{{ getAppointmentDetails(appointment.id).emailAddress }}</span>
+            </div>
+          </div>
+
+          <div class="quick-actions-card">
+            <h2>Quick Actions</h2>
+            <button class="quick-action-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 2V8H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>View farm History</span>
+            </button>
+            <button class="quick-action-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Schedule Follow Up</span>
+            </button>
+            <button class="quick-action-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z" stroke="#4d4d4d" stroke-width="2"/>
+              </svg>
+              <span>Call Contact</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- List View -->
+    <ng-container *ngIf="viewMode === 'list'">
     <!-- Summary Cards -->
     <div class="summary-cards">
     <div *ngFor="let card of summaryCards" class="summary-card">
@@ -122,7 +295,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let appointment of appointments">
+          <tr *ngFor="let appointment of appointments" (click)="openAppointmentDetails(appointment)">
             <td class="appointment-id">{{ appointment.id }}</td>
             <td>
               <div class="patient-info">
@@ -170,19 +343,19 @@
             </td>
             <td>
               <div class="action-buttons-cell">
-                <button class="action-btn" (click)="onView(appointment)" title="View">
+                <button class="action-btn" (click)="onView(appointment); $event.stopPropagation()" title="View">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#4d4d4d" stroke-width="2"/>
                     <circle cx="12" cy="12" r="3" stroke="#4d4d4d" stroke-width="2"/>
                   </svg>
                 </button>
-                <button class="action-btn" (click)="onEdit(appointment)" title="Edit">
+                <button class="action-btn" (click)="onEdit(appointment); $event.stopPropagation()" title="Edit">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M18.5 2.5C18.8978 2.10218 19.4374 1.87868 20 1.87868C20.5626 1.87868 21.1022 2.10218 21.5 2.5C21.8978 2.89782 22.1213 3.43739 22.1213 4C22.1213 4.56261 21.8978 5.10218 21.5 5.5L12 15L8 16L9 12L18.5 2.5Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </button>
-                <button class="action-btn" (click)="onDelete(appointment)" title="Delete">
+                <button class="action-btn" (click)="onDelete(appointment); $event.stopPropagation()" title="Delete">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M3 6H5H21M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -205,5 +378,260 @@
       </div>
     </div>
   </div>
+  </ng-container>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal-overlay" *ngIf="showAddAppointmentModal" (click)="closeAddAppointmentModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Add Appointment</h2>
+        <button class="close-button" (click)="closeAddAppointmentModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Patient Name</label>
+            <div class="select-wrapper">
+              <input type="text" [(ngModel)]="newAppointment.patientName" list="patientNames" placeholder="Select Patient Name" />
+              <datalist id="patientNames">
+                <option *ngFor="let name of patientNames" [value]="name"></option>
+              </datalist>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Contact Person</label>
+            <input type="text" [(ngModel)]="newAppointment.contactPerson" placeholder="Enter Contact Person" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" [(ngModel)]="newAppointment.phoneNumber" placeholder="Enter Phone Number" />
+          </div>
+          <div class="form-group">
+            <label>ID</label>
+            <input type="text" [(ngModel)]="newAppointment.id" placeholder="Enter ID" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <div class="date-input-wrapper">
+              <input type="date" [(ngModel)]="newAppointment.date" />
+              <svg class="calendar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <div class="time-input-wrapper">
+              <input type="time" [(ngModel)]="newAppointment.time" />
+              <svg class="clock-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#4d4d4d" stroke-width="2"/>
+                <path d="M12 6V12L16 14" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Category</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="appointmentCategory" [(ngModel)]="newAppointment.category" value="Company" />
+                <span>Company</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="appointmentCategory" [(ngModel)]="newAppointment.category" value="Person" />
+                <span>Person</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Reason</label>
+            <textarea [(ngModel)]="newAppointment.reason" rows="4" placeholder="Enter reason..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeAddAppointmentModal()">Cancel</button>
+        <button class="btn-add" (click)="submitAddAppointment()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Request Modal -->
+  <div class="modal-overlay" *ngIf="showAddRequestModal" (click)="closeAddRequestModal()">
+    <div class="modal-content request-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Request Form</h2>
+        <button class="close-button" (click)="closeAddRequestModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row three-column">
+          <div class="form-group">
+            <label>Farm Name</label>
+            <div class="select-wrapper">
+              <input type="text" [(ngModel)]="newRequest.farmName" list="farmNames" placeholder="Select Farm Name" />
+              <datalist id="farmNames">
+                <option *ngFor="let name of farmNames" [value]="name"></option>
+              </datalist>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Unit</label>
+            <input type="text" [(ngModel)]="newRequest.unit" placeholder="Enter Unit" />
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <div class="date-input-wrapper">
+              <input type="date" [(ngModel)]="newRequest.date" />
+              <svg class="calendar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" stroke="#4d4d4d" stroke-width="2"/>
+                <path d="M3 10H21M8 2V6M16 2V6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="form-row three-column">
+          <div class="form-group">
+            <label>Rearing Type</label>
+            <div class="select-wrapper">
+              <input type="text" [(ngModel)]="newRequest.rearingType" list="rearingTypes" placeholder="Select Rearing Type" />
+              <datalist id="rearingTypes">
+                <option *ngFor="let type of rearingTypes" [value]="type"></option>
+              </datalist>
+              <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M4 6L8 10L12 6" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <div class="number-input-wrapper">
+              <input type="number" [(ngModel)]="newRequest.quantity" placeholder="Enter Quantity" />
+              <div class="number-controls">
+                <button type="button" class="number-btn" (click)="newRequest.quantity = (parseInt(newRequest.quantity) || 0) + 1">▲</button>
+                <button type="button" class="number-btn" (click)="newRequest.quantity = Math.max(0, (parseInt(newRequest.quantity) || 0) - 1)">▼</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bird type</label>
+            <div class="select-wrapper">
+              <input type="text" [(ngModel)]="newRequest.birdType" list="birdTypes" placeholder="Select Bird Type" />
+              <datalist id="birdTypes">
+                <option *ngFor="let type of birdTypes" [value]="type"></option>
+              </datalist>
+            </div>
+          </div>
+        </div>
+        <div class="form-row three-column">
+          <div class="form-group">
+            <label>Age</label>
+            <input type="text" [(ngModel)]="newRequest.age" placeholder="Enter Age" />
+          </div>
+          <div class="form-group">
+            <label>Analysis</label>
+            <div class="select-wrapper">
+              <input type="text" [(ngModel)]="newRequest.analysis" list="analyses" placeholder="Select Analysis" />
+              <datalist id="analyses">
+                <option *ngFor="let analysis of analyses" [value]="analysis"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Sample Number</label>
+            <input type="text" [(ngModel)]="newRequest.sampleNumber" placeholder="Enter Sample Number" />
+          </div>
+        </div>
+        <div class="form-row three-column">
+          <div class="form-group">
+            <label>Number of Batches</label>
+            <input type="text" [(ngModel)]="newRequest.numberOfBatches" placeholder="Enter Number of Batches" />
+          </div>
+          <div class="form-group">
+            <label>Number of Cycles</label>
+            <input type="text" [(ngModel)]="newRequest.numberOfCycles" placeholder="Enter Number of Cycles" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="requestCategory" [(ngModel)]="newRequest.category" value="Company" />
+                <span>Company</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="requestCategory" [(ngModel)]="newRequest.category" value="Person" />
+                <span>Person</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Mortality Sequence</label>
+            <input type="text" [(ngModel)]="newRequest.mortalitySequence" placeholder="Enter Mortality Sequence" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Production Sequence</label>
+            <input type="text" [(ngModel)]="newRequest.productionSequence" placeholder="Enter Production Sequence" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Lighting</label>
+            <input type="text" [(ngModel)]="newRequest.lighting" placeholder="Enter Lighting" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Medications</label>
+            <input type="text" [(ngModel)]="newRequest.medications" placeholder="Enter Medications" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Complaint</label>
+            <input type="text" [(ngModel)]="newRequest.complaint" placeholder="Enter Complaint" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Diagnosis</label>
+            <input type="text" [(ngModel)]="newRequest.diagnosis" placeholder="Enter Diagnosis" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Sensitivity Test Result</label>
+            <input type="text" [(ngModel)]="newRequest.sensitivityTestResult" placeholder="Enter Sensitivity Test Result" />
+          </div>
+        </div>
+        <div class="form-row full-width">
+          <div class="form-group">
+            <label>Treatment</label>
+            <input type="text" [(ngModel)]="newRequest.treatment" placeholder="Enter Treatment" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeAddRequestModal()">Cancel</button>
+        <button class="btn-add" (click)="submitAddRequest()">Add</button>
+      </div>
+    </div>
   </div>
 </div>

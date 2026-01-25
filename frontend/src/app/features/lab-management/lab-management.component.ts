@@ -15,6 +15,27 @@ export class LabManagementComponent {
   currentPage = 1;
   itemsPerPage = 4;
   totalItems = 40;
+  viewMode: 'list' | 'details' = 'list';
+  selectedSample: typeof this.samples[number] | null = null;
+  showAddSampleModal = false;
+
+  // Form data for Add Sample modal
+  newSample = {
+    farmName: '',
+    sampleType: '',
+    testType: '',
+    priority: '',
+    dateReceived: '',
+    technician: '',
+    note: ''
+  };
+
+  // Dropdown options
+  farmNames = ['Green Valley Farm', 'Blue Sky Farm', 'Sunset Ranch', 'Mountain View Farm'];
+  sampleTypes = ['Blood Sample', 'Feces Sample', 'Swab Sample', 'Fecal Sample'];
+  testTypes = ['Avian Influenza', 'Newcastle Disease', 'Salmonella Test', 'Mycoplasma Test'];
+  priorities = ['High', 'Medium', 'Low'];
+  technicians = ['Dr. Ammani', 'Dr. Sara', 'Dr. Mohamed', 'Dr. Rym'];
 
   summaryCards = [
     { 
@@ -129,11 +150,34 @@ export class LabManagementComponent {
   }
 
   onAddSample() {
-    console.log('Add Sample clicked');
+    this.showAddSampleModal = true;
+  }
+
+  closeAddSampleModal() {
+    this.showAddSampleModal = false;
+    this.resetNewSampleForm();
+  }
+
+  resetNewSampleForm() {
+    this.newSample = {
+      farmName: '',
+      sampleType: '',
+      testType: '',
+      priority: '',
+      dateReceived: '',
+      technician: '',
+      note: ''
+    };
+  }
+
+  submitAddSample() {
+    // TODO: Add logic to save the new sample
+    console.log('New sample:', this.newSample);
+    this.closeAddSampleModal();
   }
 
   onView(sample: any) {
-    console.log('View:', sample);
+    this.openSampleDetails(sample);
   }
 
   onEdit(sample: any) {
@@ -142,6 +186,24 @@ export class LabManagementComponent {
 
   onDelete(sample: any) {
     console.log('Delete:', sample);
+  }
+
+  openSampleDetails(sample: typeof this.samples[number]) {
+    this.selectedSample = sample;
+    this.viewMode = 'details';
+  }
+
+  backToList() {
+    this.viewMode = 'list';
+    this.selectedSample = null;
+  }
+
+  handleBack() {
+    if (this.viewMode === 'details') {
+      this.backToList();
+      return;
+    }
+    this.goBack();
   }
 
   goBack() {

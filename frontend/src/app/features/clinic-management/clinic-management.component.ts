@@ -15,6 +15,53 @@ export class ClinicManagementComponent {
   currentPage = 1;
   itemsPerPage = 4;
   totalItems = 48;
+  viewMode: 'list' | 'details' = 'list';
+  selectedAppointment: typeof this.appointments[number] | null = null;
+  showAddAppointmentModal = false;
+  showAddRequestModal = false;
+
+  // Add Appointment Form Data
+  newAppointment = {
+    patientName: '',
+    contactPerson: '',
+    phoneNumber: '',
+    id: '',
+    date: '',
+    time: '',
+    category: 'Company',
+    reason: ''
+  };
+
+  // Add Request Form Data
+  newRequest = {
+    farmName: '',
+    unit: '',
+    date: '',
+    rearingType: '',
+    quantity: '',
+    birdType: '',
+    age: '',
+    analysis: '',
+    sampleNumber: '',
+    numberOfBatches: '',
+    numberOfCycles: '',
+    category: 'Company',
+    mortalitySequence: '',
+    productionSequence: '',
+    lighting: '',
+    medications: '',
+    complaint: '',
+    diagnosis: '',
+    sensitivityTestResult: '',
+    treatment: ''
+  };
+
+  // Dropdown options
+  patientNames = ['Green Valley Farm', 'Blue Sky Farm', 'Sunset Ranch', 'Mountain View Farm'];
+  farmNames = ['Green Valley Farm', 'Blue Sky Farm', 'Sunset Ranch', 'Mountain View Farm'];
+  rearingTypes = ['Broiler', 'Layer', 'Breeder'];
+  birdTypes = ['Chicken', 'Duck', 'Turkey'];
+  analyses = ['Blood Test', 'Fecal Test', 'Swab Test'];
 
   summaryCards = [
     { 
@@ -114,6 +161,28 @@ export class ClinicManagementComponent {
     }
   ];
 
+  // Extended appointment details data
+  getAppointmentDetails(appointmentId: string) {
+    // In a real app, this would fetch from a service
+    // For now, return mock data based on appointment
+    return {
+      date: '2024-11-09',
+      time: '09:00 AM',
+      veterinarian: 'Dr. Karim El Suweldy',
+      duration: '1 hour',
+      reason: 'Vaccination Schedule Review',
+      notes: 'Annual vaccination schedule review and planning. Discuss biosecurity measures and flock health status.',
+      flockSize: '5,000 birds',
+      flockAge: '12 weeks',
+      previousVisit: '2024-08-15',
+      farmName: 'Green Valley Farm',
+      farmAddress: '123 Farm Road, Giza, Egypt',
+      contactPerson: 'Ahmed Hassan',
+      phoneNumber: '+20 123 456 7890',
+      emailAddress: 'ahmed@greenvalley.com'
+    };
+  }
+
   constructor(private router: Router) {}
 
   onSearch() {
@@ -132,8 +201,43 @@ export class ClinicManagementComponent {
   }
 
   onAddRequest() {
-    // TODO: Implement add request functionality
-    console.log('Add Request clicked');
+    this.showAddRequestModal = true;
+  }
+
+  closeAddRequestModal() {
+    this.showAddRequestModal = false;
+    this.resetNewRequestForm();
+  }
+
+  resetNewRequestForm() {
+    this.newRequest = {
+      farmName: '',
+      unit: '',
+      date: '',
+      rearingType: '',
+      quantity: '',
+      birdType: '',
+      age: '',
+      analysis: '',
+      sampleNumber: '',
+      numberOfBatches: '',
+      numberOfCycles: '',
+      category: 'Company',
+      mortalitySequence: '',
+      productionSequence: '',
+      lighting: '',
+      medications: '',
+      complaint: '',
+      diagnosis: '',
+      sensitivityTestResult: '',
+      treatment: ''
+    };
+  }
+
+  submitAddRequest() {
+    // TODO: Add logic to save the new request
+    console.log('New request:', this.newRequest);
+    this.closeAddRequestModal();
   }
 
   onExportPdf() {
@@ -142,13 +246,53 @@ export class ClinicManagementComponent {
   }
 
   onAddAppointment() {
-    // TODO: Implement add appointment functionality
-    console.log('Add Appointment clicked');
+    this.showAddAppointmentModal = true;
+  }
+
+  closeAddAppointmentModal() {
+    this.showAddAppointmentModal = false;
+    this.resetNewAppointmentForm();
+  }
+
+  resetNewAppointmentForm() {
+    this.newAppointment = {
+      patientName: '',
+      contactPerson: '',
+      phoneNumber: '',
+      id: '',
+      date: '',
+      time: '',
+      category: 'Company',
+      reason: ''
+    };
+  }
+
+  submitAddAppointment() {
+    // TODO: Add logic to save the new appointment
+    console.log('New appointment:', this.newAppointment);
+    this.closeAddAppointmentModal();
   }
 
   onView(appointment: any) {
-    // TODO: Implement view functionality
-    console.log('View:', appointment);
+    this.openAppointmentDetails(appointment);
+  }
+
+  openAppointmentDetails(appointment: typeof this.appointments[number]) {
+    this.selectedAppointment = appointment;
+    this.viewMode = 'details';
+  }
+
+  backToList() {
+    this.viewMode = 'list';
+    this.selectedAppointment = null;
+  }
+
+  handleBack() {
+    if (this.viewMode === 'details') {
+      this.backToList();
+      return;
+    }
+    this.goBack();
   }
 
   onEdit(appointment: any) {

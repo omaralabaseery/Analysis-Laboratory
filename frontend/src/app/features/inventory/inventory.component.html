@@ -2,7 +2,11 @@
   <!-- Header Section -->
   <div class="header-section">
     <div class="header-content">
-      <button class="back-button">
+      <button
+        class="back-button"
+        *ngIf="viewMode !== 'list'"
+        (click)="viewMode === 'table' ? backToCategory() : backToList()"
+      >
         <img src="assets/images/arrow-circle-left.svg" alt="Back" />
       </button>
       <div class="title-container">
@@ -27,6 +31,7 @@
 
   <!-- Main Content Card -->
   <div class="main-content-card">
+    <ng-container *ngIf="viewMode === 'list'">
     <!-- Summary Cards -->
     <div class="summary-cards">
       <div class="summary-card" *ngFor="let card of summaryCards" [ngClass]="card.accent">
@@ -63,7 +68,7 @@
 
     <!-- Inventory Cards -->
     <div class="inventory-list">
-      <div class="inventory-card" *ngFor="let item of filteredItems">
+      <div class="inventory-card" *ngFor="let item of filteredItems" (click)="openCategoryView(item)">
         <div class="card-header">
           <div class="card-title">
             <h3>{{ item.name }}</h3>
@@ -107,93 +112,150 @@
 
     <div class="add-button" (click)="openAddItemModal()">+</div>
 
-    <!-- Category Cards -->
-    <div class="category-section">
-      <div class="section-header">
-        <div>
-          <h3>PCR Test Kits</h3>
-          <span class="section-subtitle">INV-001</span>
-        </div>
-        <button class="ghost-button" (click)="openAddCategoryModal()">+</button>
-      </div>
-      <div class="category-cards">
-        <div class="category-card" *ngFor="let card of categoryCards" [ngClass]="card.accent">
-          <div class="category-icon" [ngClass]="card.accent">
-            <img src="assets/images/totalsimple.svg" alt="Item" />
-          </div>
-          <div class="category-info">
-            <h4>{{ card.name }}</h4>
-            <div class="category-meta">
-              <span>Last Restocked</span>
-              <span>Expiry Date</span>
-            </div>
-            <div class="category-values">
-              <span>{{ card.stock }}</span>
-              <span>{{ card.expiry }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </ng-container>
 
-    <!-- Table Section -->
-    <div class="table-section">
-      <div class="table-header">
-        <div>
-          <h3>Extraction Kit List</h3>
-          <span class="section-subtitle">INV-001</span>
+    <ng-container *ngIf="viewMode === 'category' && selectedInventory as item">
+      <div class="item-details-card">
+        <div class="details-header">
+          <div>
+            <h2>{{ item.name }}</h2>
+            <span class="details-code">{{ item.code }}</span>
+          </div>
         </div>
-        <button class="primary-button small">Add Item</button>
+
+        <div class="details-actions">
+          <span class="status-pill" [ngClass]="item.statusTone">{{ item.status }}</span>
+          <button class="link-button">Order</button>
+          <button class="link-button">Edit</button>
+        </div>
+
+        <div class="details-meta">
+          <div class="detail-block">
+            <span class="detail-label">Category</span>
+            <span class="detail-value">{{ item.category }}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Supplier</span>
+            <span class="detail-value">{{ item.supplier }}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Last Restocked</span>
+            <span class="detail-value">{{ item.lastRestocked }}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Expiry Date</span>
+            <span class="detail-value">{{ item.expiryDate }}</span>
+          </div>
+        </div>
+
+        <div class="details-stock">
+          <div class="stock-title">Stock Level</div>
+          <div class="stock-bar">
+            <div class="stock-fill" [style.width.%]="item.stockPercent"></div>
+          </div>
+          <div class="stock-scale">
+            <span>Min {{ item.min }}</span>
+            <span>Max {{ item.max }}</span>
+          </div>
+        </div>
       </div>
-      <div class="table-search">
-        <div class="search-container">
-          <input type="text" placeholder="Search item..." />
+
+      <div class="category-details">
+        <div class="section-header">
+          <div>
+            <h3>{{ item.name }}</h3>
+            <span class="section-subtitle">{{ item.code }}</span>
+          </div>
+          <button class="ghost-button" (click)="openAddCategoryModal()">+</button>
         </div>
-        <div class="filter-container">
-          <select>
-            <option>All</option>
-            <option>Good</option>
-            <option>Warning</option>
-            <option>Critical</option>
-          </select>
+        <div class="category-cards">
+          <div
+            class="category-card"
+            *ngFor="let card of selectedCategoryItems"
+            [ngClass]="card.accent"
+            (click)="openTableView(card)"
+          >
+            <div class="category-icon" [ngClass]="card.accent">
+              <img src="assets/images/totalsimple.svg" alt="Item" />
+            </div>
+            <div class="category-info">
+              <h4>{{ card.name }}</h4>
+              <div class="category-meta">
+                <span>Last Restocked</span>
+                <span>Expiry Date</span>
+              </div>
+              <div class="category-values">
+                <span>{{ card.stock }}</span>
+                <span>{{ card.expiry }}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <table class="inventory-table">
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Company Name</th>
-            <th>Stock</th>
-            <th>Expiration Number</th>
-            <th>Date Received</th>
-            <th>Quantity</th>
-            <th>Status</th>
-            <th>Export</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let row of tableItems">
-            <td>{{ row.name }}</td>
-            <td>{{ row.supplier }}</td>
-            <td>{{ row.stock }} pcs</td>
-            <td>{{ row.expiration }}</td>
-            <td>{{ row.dateReceived }}</td>
-            <td>{{ row.quantity }}%</td>
-            <td>
-              <span class="status-bar" [ngClass]="row.statusTone"></span>
-            </td>
-            <td>
-              <button class="icon-action">Export</button>
-            </td>
-            <td>
-              <button class="icon-action">Edit</button>
-              <button class="icon-action">Delete</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    </ng-container>
+
+    <ng-container *ngIf="viewMode === 'table' && selectedCategoryItem as categoryItem">
+      <div class="table-section">
+        <div class="table-header">
+          <div>
+            <h3>{{ categoryItem.name }} List</h3>
+            <span class="section-subtitle">{{ selectedInventory?.code }}</span>
+          </div>
+          <div class="table-header-actions">
+            <button class="ghost-button" (click)="backToCategory()">Back</button>
+            <button class="primary-button small">Add Item</button>
+          </div>
+        </div>
+        <div class="table-search">
+          <div class="search-container">
+            <input type="text" placeholder="Search item..." />
+          </div>
+          <div class="filter-container">
+            <select>
+              <option>All</option>
+              <option>Good</option>
+              <option>Warning</option>
+              <option>Critical</option>
+            </select>
+          </div>
+        </div>
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Company Name</th>
+              <th>Stock</th>
+              <th>Expiration Number</th>
+              <th>Date Received</th>
+              <th>Quantity</th>
+              <th>Status</th>
+              <th>Export</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of selectedTableItems">
+              <td>{{ row.name }}</td>
+              <td>{{ row.supplier }}</td>
+              <td>{{ row.stock }} pcs</td>
+              <td>{{ row.expiration }}</td>
+              <td>{{ row.dateReceived }}</td>
+              <td>{{ row.quantity }}%</td>
+              <td>
+                <span class="status-bar" [ngClass]="row.statusTone"></span>
+              </td>
+              <td>
+                <button class="icon-action">Export</button>
+              </td>
+              <td>
+                <button class="icon-action">Edit</button>
+                <button class="icon-action">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
   </div>
 
   <!-- Add Item Modal -->

@@ -167,6 +167,74 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     z-index: 1;
   }
 
+  .sample-details-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid var(--text, #4D4D4D);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.12);
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+
+    .details-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      h2 {
+        font-size: 20px;
+        font-weight: $font-weight-medium;
+        color: $color-text;
+        margin: 0;
+      }
+
+      .details-subtitle {
+        font-size: 12px;
+        color: #8b8b8b;
+      }
+    }
+
+    .details-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        .detail-label {
+          font-size: 12px;
+          color: #8b8b8b;
+        }
+
+        .detail-value {
+          font-size: 14px;
+          font-weight: $font-weight-medium;
+          color: $color-text;
+        }
+      }
+    }
+
+    .details-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  }
+
   // Summary Cards
   .summary-cards {
     display: flex;
@@ -679,6 +747,229 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
           &:last-child {
             min-width: 50px;
           }
+        }
+      }
+    }
+  }
+
+  // Add Sample Modal
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 24px 16px;
+      border-bottom: 1px solid #e5e7eb;
+
+      h2 {
+        font-size: 24px;
+        font-weight: 600;
+        color: $color-text;
+        margin: 0;
+        font-family: $font-montserrat;
+      }
+
+      .close-button {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 24px;
+        color: $color-text;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #f4f4f4;
+        }
+      }
+    }
+
+    .modal-body {
+      padding: 24px;
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+
+        &.full-width {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+          font-size: 14px;
+          font-weight: 500;
+          color: $color-text;
+          font-family: $font-montserrat;
+        }
+
+        .select-wrapper {
+          position: relative;
+
+          select {
+            width: 100%;
+            padding: 10px 36px 10px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: $font-montserrat;
+            color: $color-text;
+            background: white;
+            appearance: none;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+              border-color: #0088ff;
+            }
+          }
+
+          .dropdown-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+          }
+        }
+
+        .date-input-wrapper {
+          position: relative;
+
+          input[type="date"] {
+            width: 100%;
+            padding: 10px 36px 10px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: $font-montserrat;
+            color: $color-text;
+            background: white;
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+              border-color: #0088ff;
+            }
+
+            &::-webkit-calendar-picker-indicator {
+              opacity: 0;
+              position: absolute;
+              right: 0;
+              width: 100%;
+              height: 100%;
+              cursor: pointer;
+            }
+          }
+
+          .calendar-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+          }
+        }
+
+        textarea {
+          width: 100%;
+          padding: 10px 12px;
+          border: 1px solid #d0d0d0;
+          border-radius: 8px;
+          font-size: 14px;
+          font-family: $font-montserrat;
+          color: $color-text;
+          background: white;
+          resize: vertical;
+          outline: none;
+          transition: border-color 0.2s;
+
+          &:focus {
+            border-color: #0088ff;
+          }
+
+          &::placeholder {
+            color: #8b8b8b;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      border-top: 1px solid #e5e7eb;
+
+      .btn-cancel {
+        padding: 10px 20px;
+        border: 1px solid #d0d0d0;
+        border-radius: 8px;
+        background: white;
+        color: $color-text;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: $font-montserrat;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #f4f4f4;
+        }
+      }
+
+      .btn-add {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #34c759 0%, #0088ff 100%);
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: $font-montserrat;
+        cursor: pointer;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 0.9;
         }
       }
     }

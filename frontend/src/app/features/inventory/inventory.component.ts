@@ -14,6 +14,9 @@ export class InventoryComponent {
   selectedCategory = 'All Category';
   showAddItemModal = false;
   showAddCategoryModal = false;
+  viewMode: 'list' | 'category' | 'table' = 'list';
+  selectedInventory: typeof this.inventoryItems[number] | null = null;
+  selectedCategoryItem: typeof this.categoryCards[number] | null = null;
 
   summaryCards = [
     { label: 'Total Item', value: '178', change: '+15.3%', icon: 'cube', accent: 'blue' },
@@ -99,6 +102,56 @@ export class InventoryComponent {
     { name: 'qPCR', accent: 'orange', code: 'INV-004', stock: '224/300', expiry: '2026-01-31' }
   ];
 
+  categoryItemsMap: Record<string, typeof this.categoryCards> = {
+    'PCR Test Kits': [
+      { name: 'Extraction Kit', accent: 'blue', code: 'INV-001', stock: '226/300', expiry: '2026-01-31' },
+      { name: 'Real time PCR', accent: 'purple', code: 'INV-002', stock: '221/300', expiry: '2026-01-31' },
+      { name: 'Primer', accent: 'green', code: 'INV-003', stock: '220/300', expiry: '2026-01-31' },
+      { name: 'qPCR', accent: 'orange', code: 'INV-004', stock: '224/300', expiry: '2026-01-31' }
+    ]
+  };
+
+  tableItemsMap: Record<string, typeof this.tableItems> = {
+    'Extraction Kit': [
+      {
+        name: 'Extraction Kit List',
+        supplier: 'Green Valley Farm',
+        stock: 80,
+        expiration: '2024-12-01',
+        dateReceived: 'Nov 22, 2024',
+        quantity: 70,
+        statusTone: 'good'
+      },
+      {
+        name: 'Viral Purification Kit',
+        supplier: 'Green Valley Farm',
+        stock: 60,
+        expiration: '2024-12-01',
+        dateReceived: 'Nov 22, 2024',
+        quantity: 45,
+        statusTone: 'warning'
+      },
+      {
+        name: 'Swab Collection Kits',
+        supplier: 'Green Valley Farm',
+        stock: 65,
+        expiration: '2024-12-01',
+        dateReceived: 'Nov 22, 2024',
+        quantity: 55,
+        statusTone: 'warning'
+      },
+      {
+        name: 'Sample Transport Media',
+        supplier: 'Green Valley Farm',
+        stock: 65,
+        expiration: '2024-12-01',
+        dateReceived: 'Nov 22, 2024',
+        quantity: 35,
+        statusTone: 'critical'
+      }
+    ]
+  };
+
   tableItems = [
     {
       name: 'Extraction Kit List',
@@ -168,6 +221,42 @@ export class InventoryComponent {
       const matchesCategory = this.selectedCategory === 'All Category' || item.category === this.selectedCategory;
       return matchesTerm && matchesCategory;
     });
+  }
+
+  get selectedCategoryItems() {
+    if (!this.selectedInventory) {
+      return [];
+    }
+    return this.categoryItemsMap[this.selectedInventory.name] ?? [];
+  }
+
+  get selectedTableItems() {
+    if (!this.selectedCategoryItem) {
+      return [];
+    }
+    return this.tableItemsMap[this.selectedCategoryItem.name] ?? [];
+  }
+
+  openCategoryView(item: typeof this.inventoryItems[number]) {
+    this.selectedInventory = item;
+    this.selectedCategoryItem = null;
+    this.viewMode = 'category';
+  }
+
+  openTableView(item: typeof this.categoryCards[number]) {
+    this.selectedCategoryItem = item;
+    this.viewMode = 'table';
+  }
+
+  backToList() {
+    this.viewMode = 'list';
+    this.selectedInventory = null;
+    this.selectedCategoryItem = null;
+  }
+
+  backToCategory() {
+    this.viewMode = 'category';
+    this.selectedCategoryItem = null;
   }
 
   openAddItemModal() {
