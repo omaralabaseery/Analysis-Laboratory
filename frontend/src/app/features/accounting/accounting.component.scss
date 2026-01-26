@@ -1,0 +1,228 @@
+@import '../../shared/styles/_design-tokens';
+
+.summary-cards-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.main-content {
+  margin-top: 20px;
+}
+
+.transactions-card {
+  background: $color-white;
+  border-radius: 30px;
+  box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  padding: 0;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f0f0;
+
+    .header-title {
+      h2 {
+        font-size: 18px;
+        font-weight: $font-weight-medium;
+        color: $color-text;
+        margin: 0;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+
+      .btn-export {
+        background: #f5f5f5;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #e8e8e8;
+        }
+
+        svg {
+          width: 18px;
+          height: 18px;
+          flex-shrink: 0;
+        }
+
+        span {
+          font-size: 13px;
+          font-weight: $font-weight-medium;
+          color: $color-text;
+        }
+      }
+
+      .btn-add-transaction {
+        background: linear-gradient(90deg, #45B126 0%, #1F6EE4 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: opacity 0.2s;
+
+        &:hover {
+          opacity: 0.9;
+        }
+
+        svg {
+          width: 16px;
+          height: 16px;
+          flex-shrink: 0;
+        }
+
+        span {
+          font-size: 13px;
+          font-weight: $font-weight-medium;
+          color: white;
+        }
+      }
+    }
+  }
+
+  .table-container {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      tr {
+        th {
+          background: $color-white;
+          padding: 12px 20px;
+          text-align: left;
+          font-size: 13px;
+          font-weight: $font-weight-medium;
+          color: #667085;
+          border-bottom: 1px solid #f0f0f0;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #f8f8f8;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        td {
+          padding: 14px 20px;
+          font-size: 13px;
+          font-weight: $font-weight-medium;
+          color: #667085;
+
+          &.transaction-id {
+            color: #08f;
+            cursor: pointer;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+
+          .type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: $font-weight-medium;
+
+            &.badge-income {
+              background: #dcfce7;
+              color: #166534;
+            }
+
+            &.badge-expense {
+              background: #feb3b3;
+              color: #d82d30;
+            }
+
+            &.badge-pending {
+              background: #dbeafe;
+              color: #3478f2;
+            }
+          }
+
+          &.amount-positive {
+            color: #34c759;
+          }
+
+          &.amount-negative {
+            color: #ff383c;
+          }
+        }
+      }
+    }
+  }
+
+  .table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-top: 1px solid #f0f0f0;
+
+    .pagination-info {
+      font-size: 11px;
+      font-weight: $font-weight-medium;
+      color: #667085;
+      margin: 0;
+    }
+
+    .pagination-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+
+      .pagination-btn {
+        border: 1px solid #d0d5dd;
+        background: $color-white;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: $font-weight-medium;
+        color: $color-text;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover:not(.active):not(:disabled) {
+          background: #f9fafb;
+        }
+
+        &.active {
+          background: #3b82f6;
+          border-color: #3b82f6;
+          color: white;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+<app-page-layout pageTitle="Account Management">
+  <!-- Summary Cards -->
+  <div summary-cards class="summary-cards-container">
+    <app-summary-card
+      label="Total Revenue"
+      value="EGP 125,400"
+      change="+15.3%"
+      changeColor="green"
+      iconBg="#08f"
+      iconSrc="assets/images/meteor-icons_arrow-trend-up.svg">
+    </app-summary-card>
+    <app-summary-card
+      label="Total Expenses"
+      value="EGP 48,200"
+      change="+15.3%"
+      changeColor="green"
+      iconBg="#ff383c"
+      iconSrc="assets/images/meteor-icons_arrow-trend-up.svg"
+      [iconReversed]="true">
+    </app-summary-card>
+    <app-summary-card
+      label="Pending Payments"
+      value="EGP 12,500"
+      subtitle="5 invoices"
+      iconBg="#cb30e0"
+      iconSrc="assets/images/mdi_clock-time-eight-outline.svg">
+    </app-summary-card>
+    <app-summary-card
+      label="Net Profit"
+      value="EGP 77,200"
+      change="+15.3%"
+      changeColor="green"
+      iconBg="#34c759"
+      iconSrc="assets/images/mdi_dollar.svg">
+    </app-summary-card>
+  </div>
+
+  <!-- Main Content -->
+  <div main-content class="main-content">
+    <div class="transactions-card">
+      <div class="card-header">
+        <div class="header-title">
+          <h2>Recent Transactions</h2>
+        </div>
+        <div class="header-actions">
+          <button class="btn-export" (click)="onExport()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V4M12 16L8 12M12 16L16 12M4 20H20" stroke="#4d4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Export</span>
+          </button>
+          <button class="btn-add-transaction" (click)="onAddTransaction()">
+            <svg width="19" height="20" viewBox="0 0 19 20" fill="none">
+              <path d="M9.5 4V16M3.5 10H15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Add Transaction</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Description</th>
+              <th>category</th>
+              <th>Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let transaction of transactions">
+              <td class="transaction-id">{{ transaction.id }}</td>
+              <td>{{ transaction.date }}</td>
+              <td>{{ transaction.description }}</td>
+              <td>{{ transaction.category }}</td>
+              <td>
+                <span class="type-badge" [ngClass]="getTypeBadgeClass(transaction.type)">
+                  {{ transaction.type }}
+                </span>
+              </td>
+              <td [ngClass]="getAmountClass(transaction.type)">
+                {{ transaction.amount }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <p class="pagination-info">Showing 4 of 48 employees</p>
+        <div class="pagination-controls">
+          <button class="pagination-btn">Previous</button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-page-layout>
+

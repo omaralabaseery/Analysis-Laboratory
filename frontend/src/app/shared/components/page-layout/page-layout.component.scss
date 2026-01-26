@@ -1,0 +1,167 @@
+@import '../../styles/_design-tokens';
+
+.page-layout {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  background: $gradient-background;
+  font-family: $font-montserrat;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  position: relative;
+
+  // Folder Background Shape
+  &::before {
+    content: '';
+    position: absolute;
+    top: 38.78px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 74px);
+    max-width: 1839px;
+    height: calc(100% - 38.78px);
+    min-height: 1078px;
+    background: linear-gradient(114deg, #84B7EA 23.44%, #5D87FF 100%);
+    mask-image: url('../../../../assets/images/Vector 2.svg');
+    -webkit-mask-image: url('../../../../assets/images/Vector 2.svg');
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Header Section
+  .header-section {
+    margin-bottom: 10px;
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-bottom: 15px;
+
+      .back-button {
+        width: 48px;
+        height: 48px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 40px;
+        margin-top: 40px;
+
+        &:hover {
+          opacity: 0.7;
+        }
+
+        img {
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      .title-container {
+        flex: 1;
+        display: flex;
+        justify-content: flex-start;
+
+        h1 {
+          border: 0.5px solid $color-text;
+          padding: 6px 12px;
+          border-radius: 16px;
+          font-size: 36px;
+          font-style: normal;
+          font-weight: $font-weight-regular;
+          font-family: $font-montserrat;
+          line-height: normal;
+          color: $color-text;
+          text-align: center;
+          margin: 30px 0 0 50px;
+          min-width: 400px;
+          height: 45px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .header-icons {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-right: 40px;
+        margin-top: 40px;
+
+        .icon-button {
+          width: 36px;
+          height: 36px;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &:hover {
+            opacity: 0.7;
+          }
+
+          img {
+            width: 30px;
+            height: 36px;
+          }
+        }
+
+        .user-avatar {
+          width: 65px;
+          height: 65px;
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: $shadow-logo;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+  }
+
+  // White content area inside the folder - expands with content
+  .white-content-area {
+    position: relative;
+    z-index: 1;
+    background: white;
+    border-radius: 0 0 20px 20px;
+    margin: 77px auto 0;
+    max-width: 1778px;
+    width: calc(100% - 140px);
+    min-height: calc(100vh - 200px);
+    padding: 0;
+    // Make folder expand with this
+    margin-bottom: 20px;
+  }
+
+  // Folder Content Area
+  .folder-content {
+    position: relative;
+    z-index: 1;
+    padding: 48px 70px 40px 70px;
+  }
+}

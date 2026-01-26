@@ -97,9 +97,11 @@
   position: relative;
   width: 280px;
   height: 220px;
-  background: transparent;
+  background: transparent !important;
   border-radius: 0;
-  box-shadow: 10px 10px 85px 0px rgba(0, 0, 0, 0.2);
+  border: none !important;
+  outline: none !important;
+  box-shadow: none;
   display: block;
   text-decoration: none;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -108,19 +110,106 @@
   
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 15px 15px 100px 0px rgba(0, 0, 0, 0.25);
   }
   
   &:active {
     transform: translateY(-2px);
   }
+  
+  *:not(.folder-layer-2) {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+  }
 }
 
-.folder-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+// Layer 1: Bottom layer - Folder background shape
+// From Figma: Width 280px, Height 219.323px, Left 0.0004px
+// Flip SVG vertically so tab is at TOP
+.folder-layer-1 {
+  position: absolute;
+  left: 0.0004px;
+  top: 0;
+  width: 280px;
+  height: 219.323px;
+  z-index: 1;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    
+    rect, path {
+      stroke: none !important;
+      border: none !important;
+      outline: none !important;
+    }
+  }
+}
+
+// Layer 2: White space layer
+// From Figma: Width 250.212px, Height 184.8px, Top 27.0769px, Left 14.563px, Radius 10px
+.folder-layer-2 {
+  position: absolute;
+  left: 14.563px;
+  top: 27.0769px;
+  width: 250.212px;
+  height: 184.8px;
+  background: #FFFFFF !important;
+  border-radius: 10px;
+  z-index: 2;
+  pointer-events: none;
   display: block;
+}
+
+// Layer 3: Top layer with gradient
+// From Figma: Width 280px, Height 180.738px, Top 38.5846px, Radius 10px
+.folder-layer-3 {
+  position: absolute;
+  left: 0;
+  top: 38.5846px;
+  width: 280px;
+  height: 180.738px;
+  z-index: 3;
+  pointer-events: none;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+// Folder label text
+.folder-label {
+  position: absolute;
+  color: var(--text, #4D4D4D);
+  text-align: center;
+  font-family: Montserrat, sans-serif;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin: 0;
+  z-index: 10;
+  pointer-events: none;
+  // Position text lower in the folder
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  
+  // Multi-line labels (Lab Management, Clinic Management)
+  &.folder-label-multiline {
+    line-height: 1.2;
+    white-space: pre-line;
+  }
 }
 
 .lab-icons {

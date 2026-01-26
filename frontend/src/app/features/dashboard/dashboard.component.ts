@@ -22,6 +22,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Report', 
       path: '/dashboard/reports',
       color: '#438DA6', // Teal/blue
+      gradientStart: '#84B7EA',
+      gradientEnd: '#5D87FF',
       icon: 'assets/images/folder-report.svg'
     },
     { 
@@ -29,6 +31,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Lab Management', 
       path: '/dashboard/lab-management',
       color: '#34C759', // Green
+      gradientStart: '#6FE776',
+      gradientEnd: '#34C759',
       icon: 'assets/images/folder-lab-management.svg'
     },
     { 
@@ -36,6 +40,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Accounting', 
       path: '/dashboard/accounting',
       color: '#FFCC00', // Orange/yellow
+      gradientStart: '#FFE066',
+      gradientEnd: '#FFCC00',
       icon: 'assets/images/folder-accounting.svg'
     },
     { 
@@ -43,6 +49,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Clinic Management', 
       path: '/dashboard/clinic-management',
       color: '#907CE4', // Purple
+      gradientStart: '#B8A5F0',
+      gradientEnd: '#907CE4',
       icon: 'assets/images/folder-clinic-management.svg'
     }
   ];
@@ -54,6 +62,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Inventory', 
       path: '/dashboard/inventory',
       color: '#FFCC00', // Yellow
+      gradientStart: '#FFE066',
+      gradientEnd: '#FFCC00',
       icon: 'assets/images/folder-inventory.svg'
     },
     { 
@@ -61,6 +71,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
       label: 'Setting', 
       path: '/dashboard/settings',
       color: '#0088FF', // Dark blue
+      gradientStart: '#4DA3FF',
+      gradientEnd: '#0088FF',
       icon: 'assets/images/folder-settings.svg'
     }
   ];

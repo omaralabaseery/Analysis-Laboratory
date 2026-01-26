@@ -1,0 +1,16 @@
+<div class="summary-card">
+  <div class="card-icon" [style.background-color]="iconBg">
+    <img *ngIf="iconSrc" [src]="iconSrc" [alt]="label" [class.reversed]="iconReversed" />
+  </div>
+  <div class="card-content">
+    <p class="card-label">{{ label }}</p>
+    <p class="card-value">{{ value }}</p>
+  </div>
+  <div class="card-change" *ngIf="change" [class.change-green]="changeColor === 'green'" [class.change-red]="changeColor === 'red'" [class.change-blue]="changeColor === 'blue'">
+    {{ change }}
+  </div>
+  <div class="card-subtitle" *ngIf="subtitle && !change">
+    {{ subtitle }}
+  </div>
+</div>
+

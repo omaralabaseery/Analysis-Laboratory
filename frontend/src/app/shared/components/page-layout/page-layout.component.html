@@ -1,0 +1,39 @@
+<div class="page-layout">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <button class="back-button" *ngIf="showBackButton" (click)="goBack()">
+        <img src="assets/images/arrow-circle-left.svg" alt="Back" />
+      </button>
+      <div class="title-container">
+        <h1>{{ pageTitle }}</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button" (click)="onNotificationClick()">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button" (click)="onLanguageClick()">
+          <img src="assets/images/transalte.svg" alt="Language" />
+        </button>
+        <button class="icon-button" (click)="onLogoutClick()">
+          <img src="assets/images/exsit.svg" alt="Logout" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.jpg" alt="Logo" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- White Content Area inside folder -->
+  <div class="white-content-area">
+    <!-- Folder Content Area -->
+    <div class="folder-content">
+      <!-- Summary Cards Slot -->
+      <ng-content select="[summary-cards]"></ng-content>
+
+      <!-- Main Content Slot -->
+      <ng-content select="[main-content]"></ng-content>
+    </div>
+  </div>
+</div>

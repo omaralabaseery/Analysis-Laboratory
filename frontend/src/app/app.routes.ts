@@ -60,7 +60,7 @@ export const routes: Routes = [
       },
       {
         path: 'accounting',
-        loadComponent: () => import('./features/account-management/account-management.component').then(m => m.AccountManagementComponent)
+        loadComponent: () => import('./features/accounting/accounting.component').then(m => m.AccountingComponent)
       },
       {
         path: 'reports',
