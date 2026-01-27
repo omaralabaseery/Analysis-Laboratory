@@ -1,16 +1,32 @@
 <div class="reports">
-  <!-- Blue Folder Container -->
-  <div class="folder-container">
-    <!-- Folder Header with Back Button and Title -->
-    <div class="folder-header">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
       <button class="back-button" (click)="goBack()">
         <img src="assets/images/arrow-circle-left.svg" alt="Back" />
       </button>
-      <h1 class="page-title">Reports</h1>
+      <div class="title-container">
+        <h1>Reports</h1>
+      </div>
+      <div class="header-icons">
+        <button class="icon-button">
+          <img src="assets/images/notification.svg" alt="Notification" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/transalte.svg" alt="Translate" />
+        </button>
+        <button class="icon-button">
+          <img src="assets/images/exsit.svg" alt="Exit" />
+        </button>
+        <div class="user-avatar">
+          <img src="assets/images/logo.jpg" alt="User" />
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- White Content Area -->
-    <div class="folder-content">
+  <!-- Main Content Card -->
+  <div class="main-content-card">
     <!-- Summary Cards -->
     <div class="summary-cards">
       <div *ngFor="let card of summaryCards" class="summary-card">
@@ -145,7 +161,6 @@
           <button class="pagination-btn" [disabled]="currentPage === 2" (click)="goToPage(currentPage + 1)">next</button>
         </div>
       </div>
-    </div>
     </div>
   </div>
 </div>

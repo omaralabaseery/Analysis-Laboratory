@@ -16,15 +16,15 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
   overflow-x: hidden;
   box-sizing: border-box;
   position: relative;
-  
+
   &::before {
     content: '';
     position: absolute;
-    top: 55%;
+    top: 53.5%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 1385px;
-    height: 1100px;
+    width: 1450px;
+    height: 100%;
     background: linear-gradient(113.52deg, #84B7EA 23.44%, #5D87FF 100%);
     mask-image: url('../../../assets/images/Vector 2.svg');
     mask-size: 100% 100%;
@@ -33,7 +33,7 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     z-index: 0;
     pointer-events: none;
   }
-  
+
   > * {
     position: relative;
     z-index: 1;
@@ -157,7 +157,7 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     border-radius: 24px;
     border: 0.5px solid var(--text, #4D4D4D);
     box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.15);
-    padding: 16px;
+    padding: 16px 16px 0;
     margin: 30px auto 0;
     max-width: 1350px;
     width: 100%;
@@ -410,7 +410,6 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
     padding: 0px 0;
     overflow: hidden;
     max-width: 1300px;
-    min-height: 500px;
     margin: 0 auto;
 
     .table-header {
@@ -699,6 +698,7 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
       align-items: center;
       padding: 8px 16px;
       margin-top: 4px;
+      margin-bottom: 0;
 
       .pagination-info {
         font-size: 10px;

@@ -20,11 +20,11 @@ $shadow-logo: 0px 0px 40px 0px rgba(27, 27, 235, 0.25);
   &::before {
     content: '';
     position: absolute;
-    top: 41%;
+    top: 45%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 1385px;
-    height: 1800px;
+    width: 1500px;
+    height: 100%;
     background: linear-gradient(113.52deg, #84B7EA 23.44%, #5D87FF 100%);
     mask-image: url('../../../assets/images/Vector 2.svg');
     mask-size: 100% 100%;

@@ -55,7 +55,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   ];
 
-  // Bottom row folders (2 folders, centered)
+  // Bottom row folders (5 folders)
   bottomRowFolders = [
     { 
       key: 'inventory',
@@ -65,6 +65,33 @@ export class DashboardComponent implements OnInit, OnDestroy {
       gradientStart: '#FFE066',
       gradientEnd: '#FFCC00',
       icon: 'assets/images/folder-inventory.svg'
+    },
+    { 
+      key: 'drReview',
+      label: 'DR Review', 
+      path: '/dashboard/dr-review',
+      color: '#CB30E0', // Purple/Magenta
+      gradientStart: '#E066FF',
+      gradientEnd: '#CB30E0',
+      icon: 'assets/images/folder-clinic-management.svg'
+    },
+    { 
+      key: 'tracing',
+      label: 'Tracing', 
+      path: '/dashboard/tracing',
+      color: '#FF8D28', // Orange
+      gradientStart: '#FFB366',
+      gradientEnd: '#FF8D28',
+      icon: 'assets/images/folder-clinic-management.svg'
+    },
+    { 
+      key: 'notifications',
+      label: 'Notifications', 
+      path: '/dashboard/notifications',
+      color: '#FF383C', // Red
+      gradientStart: '#FF6666',
+      gradientEnd: '#FF383C',
+      icon: 'assets/images/folder-clinic-management.svg'
     },
     { 
       key: 'settings',

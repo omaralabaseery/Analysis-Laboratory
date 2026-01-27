@@ -57,7 +57,7 @@
         </a>
       </div>
       
-      <!-- Bottom row: 2 folders centered -->
+      <!-- Bottom row: 5 folders -->
       <div class="folders-row folders-row-bottom">
         <a
           *ngFor="let folder of bottomRowFolders"
@@ -99,14 +99,20 @@
           </div>
           
           <!-- Folder label text -->
-          <p class="folder-label" [class.folder-label-multiline]="folder.key === 'labManagement' || folder.key === 'clinicManagement'">
+          <p class="folder-label" [class.folder-label-multiline]="folder.key === 'labManagement' || folder.key === 'clinicManagement' || folder.key === 'drReview' || folder.key === 'notifications'">
             <ng-container *ngIf="folder.key === 'labManagement'">
               Lab<br>Management
             </ng-container>
             <ng-container *ngIf="folder.key === 'clinicManagement'">
               Clinic<br>Management
             </ng-container>
-            <ng-container *ngIf="folder.key !== 'labManagement' && folder.key !== 'clinicManagement'">
+            <ng-container *ngIf="folder.key === 'drReview'">
+              DR<br>Review
+            </ng-container>
+            <ng-container *ngIf="folder.key === 'notifications'">
+              Notifications
+            </ng-container>
+            <ng-container *ngIf="folder.key !== 'labManagement' && folder.key !== 'clinicManagement' && folder.key !== 'drReview' && folder.key !== 'notifications'">
               {{ folder.label }}
             </ng-container>
           </p>

@@ -81,6 +81,18 @@ export const routes: Routes = [
       {
         path: 'settings',
         loadComponent: () => import('./features/settings/settings.component').then(m => m.SettingsComponent)
+      },
+      {
+        path: 'dr-review',
+        loadComponent: () => import('./features/dr-review/dr-review.component').then(m => m.DrReviewComponent)
+      },
+      {
+        path: 'tracing',
+        loadComponent: () => import('./features/tracing/tracing.component').then(m => m.TracingComponent)
+      },
+      {
+        path: 'notifications',
+        loadComponent: () => import('./features/notifications/notifications.component').then(m => m.NotificationsComponent)
       }
     ]
   },

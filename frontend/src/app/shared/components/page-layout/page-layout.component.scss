@@ -15,13 +15,11 @@
   &::before {
     content: '';
     position: absolute;
-    top: 38.78px;
+    top: 45%;
     left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 74px);
-    max-width: 1839px;
-    height: calc(100% - 38.78px);
-    min-height: 1078px;
+    transform: translate(-50%, -50%);
+    width: 1500px;
+    height: 100%;
     background: linear-gradient(114deg, #84B7EA 23.44%, #5D87FF 100%);
     mask-image: url('../../../../assets/images/Vector 2.svg');
     -webkit-mask-image: url('../../../../assets/images/Vector 2.svg');
