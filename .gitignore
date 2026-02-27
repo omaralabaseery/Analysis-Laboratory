@@ -19,3 +19,8 @@ backend/.pytest_cache/
 .idea/
 .DS_Store
 Thumbs.db
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
